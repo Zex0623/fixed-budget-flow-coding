@@ -1,0 +1,560 @@
+{
+  "verified": true,
+  "independent_source": "PALM 6.0 1D-LSM",
+  "model_trained_only_within_source": true,
+  "test_outcomes_used": false,
+  "runs": 54,
+  "metrics": [
+    {
+      "method": "pod_ridge",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.4244356760569148,
+      "roi_rmse": 0.44862024176094345,
+      "global_rmse_per_lead": [
+        0.42659421032911404,
+        0.4250546772150247,
+        0.4236345618420181,
+        0.4224479159308969
+      ],
+      "roi_rmse_per_lead": [
+        0.449080930795752,
+        0.44866175652426915,
+        0.4484245086571279,
+        0.4483132438286456
+      ],
+      "divergence_mse": 1.0339351368721898e-07
+    },
+    {
+      "method": "pod_ridge",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.42036516103616933,
+      "roi_rmse": 0.44585269939188427,
+      "global_rmse_per_lead": [
+        0.41953187625894,
+        0.4188539010409549,
+        0.41990741184586394,
+        0.42315369691999044
+      ],
+      "roi_rmse_per_lead": [
+        0.44211322655101454,
+        0.4434293090862207,
+        0.44648898473937,
+        0.4513135630406085
+      ],
+      "divergence_mse": 1.4818849055789736e-07
+    },
+    {
+      "method": "pod_ridge",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.45124949503312456,
+      "roi_rmse": 0.46574617779956773,
+      "global_rmse_per_lead": [
+        0.4131126199295256,
+        0.4361719588975763,
+        0.4661883280648569,
+        0.4860501085768915
+      ],
+      "roi_rmse_per_lead": [
+        0.43282462182558157,
+        0.45229715558514655,
+        0.47819021646828713,
+        0.4970663236545818
+      ],
+      "divergence_mse": 4.891607447564725e-07
+    },
+    {
+      "method": "roi_pod_ridge",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.42586492790678765,
+      "roi_rmse": 0.43908074685308224,
+      "global_rmse_per_lead": [
+        0.42819841118349605,
+        0.42658217932292786,
+        0.42502640453691704,
+        0.42363904033884786
+      ],
+      "roi_rmse_per_lead": [
+        0.43954930347798404,
+        0.4390987494643211,
+        0.43885151273706074,
+        0.43882303744615214
+      ],
+      "divergence_mse": 1.0543828024435157e-07
+    },
+    {
+      "method": "roi_pod_ridge",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.42300638159734666,
+      "roi_rmse": 0.4287850262493322,
+      "global_rmse_per_lead": [
+        0.4227239237278249,
+        0.42167506088519113,
+        0.42234665009527766,
+        0.4252700446236309
+      ],
+      "roi_rmse_per_lead": [
+        0.4239091823580489,
+        0.4254262827807697,
+        0.42950110510499545,
+        0.43619320112338444
+      ],
+      "divergence_mse": 1.552802031718719e-07
+    },
+    {
+      "method": "roi_pod_ridge",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.4518371717035557,
+      "roi_rmse": 0.4526234497005596,
+      "global_rmse_per_lead": [
+        0.41629769207987627,
+        0.4379601508987618,
+        0.4662252742096658,
+        0.4838822122270659
+      ],
+      "roi_rmse_per_lead": [
+        0.40967536506589974,
+        0.4365761523273392,
+        0.4693248958231419,
+        0.49068104860854705
+      ],
+      "divergence_mse": 5.256572849803087e-07
+    },
+    {
+      "method": "sparse_advection",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.2789116691091133,
+      "roi_rmse": 0.2770982576628955,
+      "global_rmse_per_lead": [
+        0.27504314307798844,
+        0.27621007952009774,
+        0.2796428129780249,
+        0.28465069003527216
+      ],
+      "roi_rmse_per_lead": [
+        0.27493619178068734,
+        0.27531885733288286,
+        0.2773566774304737,
+        0.28074306615627403
+      ],
+      "divergence_mse": 6.51233154513875e-07
+    },
+    {
+      "method": "sparse_advection",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.24662345648873055,
+      "roi_rmse": 0.23972466633603848,
+      "global_rmse_per_lead": [
+        0.23730177712155553,
+        0.24116137216235908,
+        0.24874930546606946,
+        0.2587380592901229
+      ],
+      "roi_rmse_per_lead": [
+        0.23217397644946539,
+        0.234975399379851,
+        0.24124934403399934,
+        0.25010442235991737
+      ],
+      "divergence_mse": 8.676534934336034e-07
+    },
+    {
+      "method": "sparse_advection",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.21394906767464908,
+      "roi_rmse": 0.20928463602098138,
+      "global_rmse_per_lead": [
+        0.19609974844575037,
+        0.20433541257515145,
+        0.21821782985089966,
+        0.23509515535944503
+      ],
+      "roi_rmse_per_lead": [
+        0.19225379308481463,
+        0.20002319948969358,
+        0.2132286622766936,
+        0.2297018992343635
+      ],
+      "divergence_mse": 1.165707584302059e-06
+    },
+    {
+      "method": "sparse_forecast",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.2747074835418221,
+      "roi_rmse": 0.2748660117558391,
+      "global_rmse_per_lead": [
+        0.27573305390380853,
+        0.2730475779062654,
+        0.27349319948404344,
+        0.2765403510193265
+      ],
+      "roi_rmse_per_lead": [
+        0.2767648809002082,
+        0.2738081983970216,
+        0.27343089137418547,
+        0.275447117239424
+      ],
+      "divergence_mse": 5.783941694693069e-07
+    },
+    {
+      "method": "sparse_forecast",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.2394575752337099,
+      "roi_rmse": 0.2353774082660756,
+      "global_rmse_per_lead": [
+        0.23848399795355235,
+        0.23577940058075628,
+        0.23834460819183087,
+        0.24512243608548356
+      ],
+      "roi_rmse_per_lead": [
+        0.23528734739279855,
+        0.23238092600865157,
+        0.23406190197127671,
+        0.2397166335955669
+      ],
+      "divergence_mse": 7.567315498880318e-07
+    },
+    {
+      "method": "sparse_forecast",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.20202773574431554,
+      "roi_rmse": 0.19883659257470573,
+      "global_rmse_per_lead": [
+        0.19708500432653012,
+        0.19478862760747725,
+        0.20132463151406602,
+        0.2143457680736444
+      ],
+      "roi_rmse_per_lead": [
+        0.1944943317162601,
+        0.19230300965055983,
+        0.19802614928852777,
+        0.2100502330870175
+      ],
+      "divergence_mse": 8.84442676641313e-07
+    },
+    {
+      "method": "sparse_no_physics",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.27470723036460787,
+      "roi_rmse": 0.2748622424995795,
+      "global_rmse_per_lead": [
+        0.27573302845138,
+        0.27304711610268567,
+        0.2734927381513322,
+        0.2765402737636638
+      ],
+      "roi_rmse_per_lead": [
+        0.2767617398066718,
+        0.2738043814510213,
+        0.27342679274609516,
+        0.2754430951125797
+      ],
+      "divergence_mse": 5.784589554025388e-07
+    },
+    {
+      "method": "sparse_no_physics",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.23946171621895332,
+      "roi_rmse": 0.2354908881537422,
+      "global_rmse_per_lead": [
+        0.23844781658332245,
+        0.2357781753825449,
+        0.2383667897586803,
+        0.24515340566607438
+      ],
+      "roi_rmse_per_lead": [
+        0.23542382971679254,
+        0.23251004936450423,
+        0.2341702586537334,
+        0.2397974219333147
+      ],
+      "divergence_mse": 7.563324764364985e-07
+    },
+    {
+      "method": "sparse_no_physics",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.20201753016254856,
+      "roi_rmse": 0.19881545637975714,
+      "global_rmse_per_lead": [
+        0.1970834706675673,
+        0.19477687646630185,
+        0.20130983667162136,
+        0.2143332787598243
+      ],
+      "roi_rmse_per_lead": [
+        0.19447135775487498,
+        0.19227838259173588,
+        0.19800419955407475,
+        0.21003470573055302
+      ],
+      "divergence_mse": 8.848200575614773e-07
+    },
+    {
+      "method": "sparse_static",
+      "wire_bytes": 160,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.2748923850415413,
+      "roi_rmse": 0.27567837018000874,
+      "global_rmse_per_lead": [
+        0.27515225471502736,
+        0.2731385680730933,
+        0.2740151120278555,
+        0.27724644999677234
+      ],
+      "roi_rmse_per_lead": [
+        0.2770824724759617,
+        0.27457840393007055,
+        0.27447085672811167,
+        0.2765718892992121
+      ],
+      "divergence_mse": 5.462977950644797e-07
+    },
+    {
+      "method": "sparse_static",
+      "wire_bytes": 288,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.24006283749414145,
+      "roi_rmse": 0.23613822620746183,
+      "global_rmse_per_lead": [
+        0.23756770693383386,
+        0.23615371079063122,
+        0.2395918225333498,
+        0.2467983725291507
+      ],
+      "roi_rmse_per_lead": [
+        0.23458187234848663,
+        0.23287148874424188,
+        0.23541664170360965,
+        0.24159111919359685
+      ],
+      "divergence_mse": 7.384418623246347e-07
+    },
+    {
+      "method": "sparse_static",
+      "wire_bytes": 544,
+      "seeds": 3,
+      "test_windows": 28,
+      "global_rmse": 0.20348097010228172,
+      "roi_rmse": 0.2017837312045714,
+      "global_rmse_per_lead": [
+        0.1962289712269153,
+        0.19602371059334456,
+        0.20377749768151487,
+        0.21716731130235234
+      ],
+      "roi_rmse_per_lead": [
+        0.19518684543074896,
+        0.1950638069039022,
+        0.20197201583415914,
+        0.21430403763984085
+      ],
+      "divergence_mse": 8.457034052103804e-07
+    }
+  ],
+  "paired_intervals": [
+    {
+      "wire_bytes": 160,
+      "metric": "global_mse",
+      "method_rmse": 0.2747072303651398,
+      "reference_rmse": 0.2789116691091133,
+      "diff_rmse": -0.0042044387439735265,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.006322620741461671,
+        -0.0017859769630742817
+      ]
+    },
+    {
+      "wire_bytes": 160,
+      "metric": "roi_mse",
+      "method_rmse": 0.27486224262338077,
+      "reference_rmse": 0.2770982576628955,
+      "diff_rmse": -0.002236015039514705,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.006488490127019075,
+        0.0006613995652187121
+      ]
+    },
+    {
+      "wire_bytes": 160,
+      "metric": "global_mse_lead4",
+      "method_rmse": 0.2765402737695941,
+      "reference_rmse": 0.28465069003527216,
+      "diff_rmse": -0.008110416265678044,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.011336567089462457,
+        -0.0042276155706633955
+      ]
+    },
+    {
+      "wire_bytes": 160,
+      "metric": "roi_mse_lead4",
+      "method_rmse": 0.27544309523820837,
+      "reference_rmse": 0.28074306615627403,
+      "diff_rmse": -0.005299970918065666,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.011189127021697944,
+        -0.0010800390064521763
+      ]
+    },
+    {
+      "wire_bytes": 288,
+      "metric": "global_mse",
+      "method_rmse": 0.23946172090136203,
+      "reference_rmse": 0.24662345648873055,
+      "diff_rmse": -0.007161735587368517,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.010121607798760035,
+        -0.0038614812611106886
+      ]
+    },
+    {
+      "wire_bytes": 288,
+      "metric": "roi_mse",
+      "method_rmse": 0.2354909698645754,
+      "reference_rmse": 0.23972466633603845,
+      "diff_rmse": -0.004233696471463044,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.00950357222856868,
+        0.0011523989873157897
+      ]
+    },
+    {
+      "wire_bytes": 288,
+      "metric": "global_mse_lead4",
+      "method_rmse": 0.24515343665634634,
+      "reference_rmse": 0.2587380592901229,
+      "diff_rmse": -0.01358462263377655,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.01801223411326569,
+        -0.008384647605287315
+      ]
+    },
+    {
+      "wire_bytes": 288,
+      "metric": "roi_mse_lead4",
+      "method_rmse": 0.23979748158604738,
+      "reference_rmse": 0.25010442235991737,
+      "diff_rmse": -0.010306940773869983,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.017102880190023262,
+        -0.002712254613911058
+      ]
+    },
+    {
+      "wire_bytes": 544,
+      "metric": "global_mse",
+      "method_rmse": 0.20201753027078975,
+      "reference_rmse": 0.21394906767464908,
+      "diff_rmse": -0.011931537403859327,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.016876958831949035,
+        -0.006654990437983926
+      ]
+    },
+    {
+      "wire_bytes": 544,
+      "metric": "roi_mse",
+      "method_rmse": 0.19881545663373273,
+      "reference_rmse": 0.20928463602098138,
+      "diff_rmse": -0.010469179387248645,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.019159454003687515,
+        -0.0014694835214425766
+      ]
+    },
+    {
+      "wire_bytes": 544,
+      "metric": "global_mse_lead4",
+      "method_rmse": 0.21433328626933423,
+      "reference_rmse": 0.23509515535944503,
+      "diff_rmse": -0.020761869090110796,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.027294322645273872,
+        -0.013046847584948784
+      ]
+    },
+    {
+      "wire_bytes": 544,
+      "metric": "roi_mse_lead4",
+      "method_rmse": 0.21003471693553838,
+      "reference_rmse": 0.2297018992343635,
+      "diff_rmse": -0.01966718229882511,
+      "paired_windows": 28,
+      "time_blocks": 6,
+      "block_seconds": 1200.0,
+      "interval_95_diff_rmse": [
+        -0.031214776636772135,
+        -0.007051587542300425
+      ]
+    }
+  ],
+  "config_sha256": "2f0a71096a84aca87197db1cd99b64d7072331a3597d982ade033c20d4aae11d",
+  "manifest_sha256": "b2cba7f30376384026dce68b607bb87490c59480c830030342971672bf43667e",
+  "frozen_models_sha256": "b409f60b9d3c7d1289e02049b7e10dd999873d460e7e0e36d6bc15e16748ef3c"
+}

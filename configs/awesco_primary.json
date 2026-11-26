@@ -1,0 +1,77 @@
+{
+  "data": "data/awesco/local.json",
+  "run_dir": "runs/awesco_primary_20261123",
+  "method": "sparse_forecast",
+  "architecture": "roi_residual",
+  "source_role": "Predeclared AWESCO LES fixed-rate comparison; class 0 chronological held-out block, classes 1/2 evaluated by the same checkpoint",
+  "history": 6,
+  "horizon": 4,
+  "latent_dim": 16,
+  "ranks": [
+    16
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "methods": [
+    "persistence",
+    "pod_ridge",
+    "roi_pod_ridge",
+    "roi_pod_last",
+    "physics_transformer",
+    "joint_static",
+    "sparse_persistence",
+    "sparse_advection",
+    "sparse_static",
+    "sparse_no_calibration",
+    "sparse_no_transport",
+    "sparse_no_attention",
+    "sparse_no_physics",
+    "sparse_no_roi",
+    "sparse_no_time",
+    "sparse_forecast"
+  ],
+  "width": 8,
+  "quant_bits": 32,
+  "device": "cpu",
+  "batch_size": 6,
+  "epochs": 10,
+  "learning_rate": 0.0006,
+  "weight_decay": 0.0001,
+  "early_stopping_patience": 4,
+  "gradient_accumulation": 1,
+  "amp": false,
+  "roi_loss_weight": 0.35,
+  "physics_loss_weight": 0.02,
+  "selection_roi_weight": 1,
+  "roi_strength": 0.5,
+  "ridge_alpha": 0.01,
+  "train_stride": 2,
+  "eval_stride": 4,
+  "baseline_max_windows": 512,
+  "roi_fractions": [
+    [
+      0.125,
+      0.875
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.25,
+      0.75
+    ]
+  ],
+  "planning_samples": 7,
+  "planning_queries": 1,
+  "planning_seed": 20261123,
+  "num_workers": 0,
+  "cpu_threads": 2,
+  "keep_last_checkpoint": false,
+  "selection_max_wire_bytes": 288,
+  "allocation": "gain",
+  "gate_fraction": 0.15
+}
