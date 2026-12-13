@@ -1,4 +1,4 @@
-"""Run from the extracted v1.2.0 release attachment with 64-bit Python 3.12."""
+"""Run from the extracted v1.3.0 release attachment with 64-bit Python 3.12."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -59,6 +59,12 @@ def main():
             if args.scientific:
                 call.append('--scientific')
     subprocess.run([sys.executable, '-B', *call], cwd=study, check=True)
+    if args.action in ('tables', 'full'):
+        command = [sys.executable, '-B', str(ROOT / 'analysis' / 'replay.py'),
+                   '--work', str(output / 'analysis')]
+        if args.scientific:
+            command.extend(['--raw', str(output / 'raw')])
+        subprocess.run(command, cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,4 @@
+flow,budget,layout,weight,matched_choice,mixed_choice,calibration_rmse,test_rmse,joint_rmse,gain_pct
+NS-BB,288,splitmean_swap,unweighted,True,False,7.180632009517608,6.339580068099377,5.110305942951101,19.390466118315242
+NS-BB,288,center_mean2d_swap,weighted,False,True,7.222349539253362,6.370350575115883,5.110305942951101,19.779831852375896
+NS-SVS,288,center_mean2d_hswap,unweighted,True,True,4.035856563880336,4.056501325779636,3.798590004191283,6.357974541985001

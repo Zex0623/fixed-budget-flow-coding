@@ -1,8 +1,12 @@
 # Joint allocation of temporal modes and coefficient precision for fixed-length coding of short-horizon flow forecasts
 
-[Release v1.2.0](https://github.com/Zex0623/fixed-budget-flow-coding/releases/tag/v1.2.0) · [Download the complete study archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.2.0/WindField_Code_Data_Results.zip)
+[Release v1.3.0](https://github.com/Zex0623/fixed-budget-flow-coding/releases/tag/v1.3.0) · [Download the complete study archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.3.0/WindField_Code_Data_Results.zip)
 
 Download **WindField_Code_Data_Results.zip** from Assets. Extract it once into an empty directory. The named attachment includes the processed inputs used in the experiments, the fitted predictors, numerical results and code. GitHub's automatically generated source downloads omit the large inputs and fitted weights.
+
+## What changed in v1.3.0
+
+The added [analysis directory](analysis/README.md) provides post hoc checks for Table 7 and Tables F.4 and F.5. These use the original frozen forecasts. The v1.2.0 coding results, fitted predictors and prior archive are unchanged. The new files include a matched-sampling calibration of 36 SPERR configurations at 288 bytes, paired displacement errors in measured wakes and simulated shear flow, and controls that adapt only one parameter per packet.
 
 ## Quick checks
 
@@ -28,6 +32,8 @@ To include ZFP, SZ3 and SPERR, use this variant of the full run in a compatible 
     python -m pip install -r supplement/scientific/requirements.txt
     python -B reproduce.py full --scientific --work ../windfield-scientific
 
+The tables and full commands also recompute the additional comparisons from archived packet measurements. The full command with --scientific regenerates the matched-sampling SPERR streams before checking their aggregated errors. To run just the new checks using previously generated forecasts, use the two standalone commands in [analysis/README.md](analysis/README.md).
+
 The full run generates forecasts from the archived models, compares coding choices, checks sampling controls and seed sensitivity, regenerates Figure 1 and checks numerical results. Elapsed timings are hardware dependent. To measure them separately, follow [the timing protocol](supplement/timing/README.md) with the generated raw/ directory as --multi, multi/original_packets.csv.gz as --packets and followup/results/original.csv.gz as --joint-packets, all relative to the chosen work directory. Select an available logical CPU.
 
 ## How the files correspond to the paper
@@ -37,6 +43,9 @@ The full run generates forecasts from the archived models, compares coding choic
 | Packet encoder, decoder and worked example | supplement/followup/model.py, precision.py in the same directory, and supplement/example.npz |
 | Repeated forecasts at fixed sampling, Table 4 | supplement/crops/ and supplement/multi/ |
 | Joint allocation and physical errors, Tables 5 and 6 | supplement/followup/results/ |
+| Measured wakes and shear flow, Table 7 | analysis/results/posthoc.csv |
+| Conditional parameter comparisons, Table F.4 | analysis/results/conditional_comparisons.csv |
+| Matched SPERR calibration, Table F.5 | analysis/results/sperr_choices.csv, sperr_audit_cal.csv.gz and sperr_audit_test.csv in the same directory |
 | External compressors and timings, Tables E.8 and E.9 | supplement/scientific/results/ and supplement/timing/ |
 | Fitted weights, original flow cases, adaptive controls, Table E.7 and Appendix B | prior/v1.1.0/WindField_Code_Data_Results.zip |
 
