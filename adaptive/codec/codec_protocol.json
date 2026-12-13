@@ -1,0 +1,16 @@
+{
+  "study": "Four-step compact DCT packets",
+  "freeze_condition": "Before looking at the new multi-trajectory test arrays. Existing data informed the prefix and bit-width design.",
+  "input": "Fixed normalized four-lead velocity forecast (lead, channel, spatial axes), shared square-root spatial weights, B in 160,288,544 bytes. No reference field or past observations passed to packet selection.",
+  "primary": "adaptive: select the prefix of the first m temporal DCT modes, m=1,2,3,4, that maximizes total quantized weighted squared-error reduction. Compare to m4 at equal B; primary B=288. Report all B separately.",
+  "controls": [
+    "mean16 and joint16 use original fixed-width 16-bit control protocols",
+    "m1 m2 m3 m4 use shortest direct fixed-width local coefficient indices for prefix m",
+    "subset is exploratory: search over all 8 masks of four modes that include the DC mode"
+  ],
+  "formula": "Single joint orthonormal DCT-II in time and space, float32 coefficients. N=channels times spatial volume. b=ceil(log2(m*N)). K=floor(8*(B-32)/(16+b)). Keep K largest 2*c*q-q*q with q obtained by nearest binary16 rounding. Tie preference larger m then smaller mode mask. Equal gains prefer the smaller absolute index in compact modes.",
+  "wire": "32 byte header, 4-bit time mask held inside an integer in header. Local indices tightly bit-packed in increasing order followed by binary16 amplitudes and zero padding. Decoder recovers the global support without side information beyond common shape and weights.",
+  "criteria": "Non-increase in weighted coding MSE is expected by construction versus all fixed prefixes at identical B. Domain coding and future-reference velocity RMSE plus centroid displacement error are empirical comparisons without a monotonicity guarantee. Compare each flow separately.",
+  "timing": "CPU, one thread, 2 warm-up passes. Three rounds of stratified interleaved timing on up to 64 real forecasts per source (AWESCO, PALM, original PIV), all budgets. Time one independent encode or decode per measurement including transforms, choice and packet construction. Median and interquartile range per source/budget/arm. No forecast cost.",
+  "seed": 20261213
+}

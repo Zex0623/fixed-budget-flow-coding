@@ -1,0 +1,44 @@
+{
+  "checkpoints": {
+    "11": {
+      "path": "study/20261123/model_piv/model.pt",
+      "sha256": "44bde9db32adb2bb4c97744bad925494f28ff5959216cc6cac0e569937fbc184",
+      "epoch": 9
+    },
+    "29": {
+      "path": "runs/piv_primary_20261123/sparse_forecast_r16_s29/model.pt",
+      "sha256": "a8832425d89ddef1419cfdeb9113be08725fd23d97904bd0ea8bef469a4a3fe0",
+      "epoch": 5
+    },
+    "47": {
+      "path": "runs/piv_primary_20261123/sparse_forecast_r16_s47/model.pt",
+      "sha256": "6132780327b9a7c3fd301a619f791d61b8ca15ba6857b6fe12cf122966eb9d25",
+      "epoch": 8
+    }
+  },
+  "windows": {
+    "NS-BB": 192,
+    "NS-SVS": 192,
+    "cylinder": 144,
+    "airfoil": 870,
+    "shear": 288
+  },
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "seed11_matched_rows": 10116,
+  "seed11_max_abs_mse_difference": 3.410605131648481e-13,
+  "decoded_packets": 30348,
+  "static_prediction_max_abs_difference": {
+    "29": 0.0,
+    "47": 0.0
+  },
+  "static_prediction_windows_identical_to_seed11": {
+    "29": 1686,
+    "47": 1686
+  },
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.3"
+}

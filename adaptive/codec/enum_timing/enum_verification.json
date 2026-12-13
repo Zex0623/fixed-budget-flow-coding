@@ -1,0 +1,10 @@
+{
+  "exhaustive": 4094,
+  "random_and_boundary": 840,
+  "real_forecasts": 15,
+  "packets": 225,
+  "invalid_ranks_rejected": 225,
+  "max_abs_reconstruction_deviation": 3.915358430361948e-06,
+  "worst_weighted_excess": 0.0,
+  "prefix_checks": 45
+}

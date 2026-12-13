@@ -1,0 +1,11 @@
+{
+  "total_windows": 468,
+  "decoded": 11232,
+  "legacy_byte_matches": 2808,
+  "legacy_total": 2808,
+  "independent_search_checks": 2808,
+  "repeat_packets": 11232,
+  "corrupted_or_invalid_rejected": 28,
+  "max_abs_decode_deviation": 3.730948259672573e-06,
+  "worst_weighted_excess": 0.0
+}

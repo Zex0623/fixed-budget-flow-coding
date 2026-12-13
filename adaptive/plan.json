@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "primary": "Four temporal-prefix compact-width search vs m4, full frozen forecast, weighted coding MSE+RMSE at 288 bytes in each new family. See fresh/protocol.json and codec_protocol.json.",
+  "rates": [
+    160,
+    288,
+    544
+  ],
+  "diagnostic": "Threshold 0.515 at all budgets. WCC1 mean vs joint. Positive = mean coding RMSE >=1.05 x joint. Also compact m1 vs m4 separately.",
+  "sensitivity": "Non-prefix DC-containing mask search. Also test enumerative subset rank for each m and adaptive over prefixes. Max k with 16k + ceil(log2(binomial(mN,k))) <= 8(B-32). All are exploratory. No future data passed to encoder.",
+  "reliability": "Exploratory. Use six past grids only. Backtest one-step advection across 4 observed transitions (histories ending at frames 2 through 5). Scalar clipped least-squares coefficient on advection increments about persistence over all sites and transitions. Apply to the full predicted increments about persistence without refit. Report under adaptive coding and fixed joint16, compare original forecast on the same encoder.",
+  "outcomes": "weighted and global encoding, end-to-end velocity, first-to-last squared vorticity centroid displacement, four-lead absolute centroid position, time costs. Pointwise bootstrap by trajectory, sequence or time block; 10000 draws, seed 20261213 for new, 20261128 for legacy.",
+  "blinding": "No changes to existing fitted weights or original labels. Local protocol, no claim of public registration."
+}

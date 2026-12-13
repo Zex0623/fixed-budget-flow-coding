@@ -1,0 +1,13 @@
+{
+  "processor": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "system": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "threads": 1,
+  "seed": 20261213,
+  "inference_included": false,
+  "warmup_calls_per_arm": 2,
+  "rounds": 3,
+  "timer": "perf_counter_ns",
+  "unit": "microseconds"
+}

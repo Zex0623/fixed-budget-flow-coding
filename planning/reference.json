@@ -1,0 +1,1559 @@
+{
+  "dataset": "AWESCO c0",
+  "base_sha256": "c2317f2c86601f3a80c7c987cf0e78e24e38f004fd265b26023fe661cc1fa7e2",
+  "manifest_sha256": "8d13720b38b051d750c5c922f39d26708736601db9f69b83439648bfb22a5129",
+  "simulator_sha256": "b9d253d7ef1bab901dbcffb23b6735fa86b568aec00137d78b145b916c320d6b",
+  "forecast_seed": 11,
+  "packet_bytes": 288,
+  "history": 6,
+  "horizon": 4,
+  "stride": 4,
+  "initial": {
+    "split": "test",
+    "seed_offset": 20261123,
+    "cases": [
+      {
+        "index": 0,
+        "issue_s": 705.0,
+        "seed": 20261123,
+        "oracle": 64,
+        "infeasible": true
+      },
+      {
+        "index": 7,
+        "issue_s": 733.0,
+        "seed": 20261130,
+        "oracle": 28,
+        "infeasible": true
+      },
+      {
+        "index": 14,
+        "issue_s": 761.0,
+        "seed": 20261137,
+        "oracle": 46,
+        "infeasible": true
+      },
+      {
+        "index": 21,
+        "issue_s": 789.0,
+        "seed": 20261144,
+        "oracle": 10,
+        "infeasible": true
+      },
+      {
+        "index": 28,
+        "issue_s": 817.0,
+        "seed": 20261151,
+        "oracle": 46,
+        "infeasible": true
+      },
+      {
+        "index": 35,
+        "issue_s": 845.0,
+        "seed": 20261158,
+        "oracle": 64,
+        "infeasible": true
+      },
+      {
+        "index": 42,
+        "issue_s": 873.0,
+        "seed": 20261165,
+        "oracle": 37,
+        "infeasible": true
+      }
+    ]
+  },
+  "validation": {
+    "seed_offset": 2026112401,
+    "indices": [
+      0,
+      2,
+      5,
+      7,
+      10,
+      13,
+      15,
+      18,
+      21,
+      23,
+      26,
+      29
+    ],
+    "queries": 12,
+    "valid_oracle_queries": 12
+  },
+  "test": {
+    "seed_offset": 2026112401,
+    "indices": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42
+    ]
+  },
+  "bootstrap": {
+    "seed": 20261125,
+    "draws": 5000,
+    "comparisons": [
+      {
+        "model": "sparse_no_physics",
+        "reference": "sparse_advection",
+        "block_seconds": 20,
+        "blocks": 9,
+        "queries": 24,
+        "mean_difference": 0.009635072852346974,
+        "interval_95": [
+          -0.01536012142267742,
+          0.043183675619837006
+        ]
+      },
+      {
+        "model": "sparse_no_physics",
+        "reference": "sparse_advection",
+        "block_seconds": 30,
+        "blocks": 7,
+        "queries": 24,
+        "mean_difference": 0.009635072852346974,
+        "interval_95": [
+          -0.04512824138191042,
+          0.08568658981705111
+        ]
+      },
+      {
+        "model": "sparse_no_physics",
+        "reference": "sparse_advection",
+        "block_seconds": 45,
+        "blocks": 5,
+        "queries": 24,
+        "mean_difference": 0.009635072852346974,
+        "interval_95": [
+          -0.014222334650627241,
+          0.03991586225688584
+        ]
+      },
+      {
+        "model": "sparse_forecast",
+        "reference": "sparse_advection",
+        "block_seconds": 20,
+        "blocks": 9,
+        "queries": 24,
+        "mean_difference": -0.041899743441662474,
+        "interval_95": [
+          -0.08738798750076322,
+          0.0
+        ]
+      },
+      {
+        "model": "sparse_forecast",
+        "reference": "sparse_advection",
+        "block_seconds": 30,
+        "blocks": 7,
+        "queries": 24,
+        "mean_difference": -0.041899743441662474,
+        "interval_95": [
+          -0.08259507219842868,
+          -0.004740778216875747
+        ]
+      },
+      {
+        "model": "sparse_forecast",
+        "reference": "sparse_advection",
+        "block_seconds": 45,
+        "blocks": 5,
+        "queries": 24,
+        "mean_difference": -0.041899743441662474,
+        "interval_95": [
+          -0.080271960096438,
+          0.0
+        ]
+      }
+    ]
+  },
+  "models": {
+    "pod_ridge": {
+      "path": "models/pod_ridge.npz",
+      "checkpoint_sha256": "1e84006ff1bc585ab712089bdc6e7972ceb152a3c3031e95defa8437b783d972",
+      "oracle_agreement": 7,
+      "violations": 0,
+      "mean_regret": 0.44536285899495176,
+      "cases": [
+        {
+          "index": 0,
+          "forecast_time": 705.0,
+          "query_seed": 2026112401,
+          "chosen": 54,
+          "oracle": 0,
+          "true_chosen_cost": 2.1943329823687603,
+          "true_oracle_cost": 2.0663450604333535,
+          "true_penalized_regret": 0.12798792193540676,
+          "true_violation": false
+        },
+        {
+          "index": 1,
+          "forecast_time": 709.0,
+          "query_seed": 2026112402,
+          "chosen": 54,
+          "oracle": 0,
+          "true_chosen_cost": 5.4492611163635,
+          "true_oracle_cost": 5.217878365779567,
+          "true_penalized_regret": 0.23138275058393276,
+          "true_violation": false
+        },
+        {
+          "index": 3,
+          "forecast_time": 717.0,
+          "query_seed": 2026112404,
+          "chosen": 70,
+          "oracle": 70,
+          "true_chosen_cost": 10.331344566670976,
+          "true_oracle_cost": 10.331344566670976,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 5,
+          "forecast_time": 725.0,
+          "query_seed": 2026112406,
+          "chosen": 60,
+          "oracle": 1,
+          "true_chosen_cost": 8.213536641978594,
+          "true_oracle_cost": 7.375003089846566,
+          "true_penalized_regret": 0.8385335521320281,
+          "true_violation": false
+        },
+        {
+          "index": 7,
+          "forecast_time": 733.0,
+          "query_seed": 2026112408,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 6.5318205135481096,
+          "true_oracle_cost": 6.5318205135481096,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 9,
+          "forecast_time": 741.0,
+          "query_seed": 2026112410,
+          "chosen": 63,
+          "oracle": 0,
+          "true_chosen_cost": 3.525369536867696,
+          "true_oracle_cost": 3.3887075319437696,
+          "true_penalized_regret": 0.13666200492392644,
+          "true_violation": false
+        },
+        {
+          "index": 10,
+          "forecast_time": 745.0,
+          "query_seed": 2026112411,
+          "chosen": 76,
+          "oracle": 0,
+          "true_chosen_cost": 3.45995177113375,
+          "true_oracle_cost": 2.464965849070337,
+          "true_penalized_regret": 0.994985922063413,
+          "true_violation": false
+        },
+        {
+          "index": 12,
+          "forecast_time": 753.0,
+          "query_seed": 2026112413,
+          "chosen": 68,
+          "oracle": 1,
+          "true_chosen_cost": 7.4002653354395385,
+          "true_oracle_cost": 5.648426249834124,
+          "true_penalized_regret": 1.7518390856054147,
+          "true_violation": false
+        },
+        {
+          "index": 14,
+          "forecast_time": 761.0,
+          "query_seed": 2026112415,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 3.608542283895545,
+          "true_oracle_cost": 3.608542283895545,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 16,
+          "forecast_time": 769.0,
+          "query_seed": 2026112417,
+          "chosen": 62,
+          "oracle": 0,
+          "true_chosen_cost": 3.15963287618109,
+          "true_oracle_cost": 1.9145234175377772,
+          "true_penalized_regret": 1.245109458643313,
+          "true_violation": false
+        },
+        {
+          "index": 18,
+          "forecast_time": 777.0,
+          "query_seed": 2026112419,
+          "chosen": 27,
+          "oracle": 63,
+          "true_chosen_cost": 2.279651312772808,
+          "true_oracle_cost": 2.25619925927935,
+          "true_penalized_regret": 0.023452053493457914,
+          "true_violation": false
+        },
+        {
+          "index": 20,
+          "forecast_time": 785.0,
+          "query_seed": 2026112421,
+          "chosen": 4,
+          "oracle": 1,
+          "true_chosen_cost": 1.9455299320778272,
+          "true_oracle_cost": 1.8444013349591912,
+          "true_penalized_regret": 0.10112859711863598,
+          "true_violation": false
+        },
+        {
+          "index": 21,
+          "forecast_time": 789.0,
+          "query_seed": 2026112422,
+          "chosen": 44,
+          "oracle": 0,
+          "true_chosen_cost": 2.432858252115722,
+          "true_oracle_cost": 1.7701721224954314,
+          "true_penalized_regret": 0.6626861296202906,
+          "true_violation": false
+        },
+        {
+          "index": 23,
+          "forecast_time": 797.0,
+          "query_seed": 2026112424,
+          "chosen": 8,
+          "oracle": 0,
+          "true_chosen_cost": 3.172620426265136,
+          "true_oracle_cost": 2.488113015360735,
+          "true_penalized_regret": 0.6845074109044007,
+          "true_violation": false
+        },
+        {
+          "index": 25,
+          "forecast_time": 805.0,
+          "query_seed": 2026112426,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.8641326077797506,
+          "true_oracle_cost": 2.8641326077797506,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 27,
+          "forecast_time": 813.0,
+          "query_seed": 2026112428,
+          "chosen": 0,
+          "oracle": 30,
+          "true_chosen_cost": 6.035616279724349,
+          "true_oracle_cost": 5.871377941919436,
+          "true_penalized_regret": 0.16423833780491304,
+          "true_violation": false
+        },
+        {
+          "index": 29,
+          "forecast_time": 821.0,
+          "query_seed": 2026112430,
+          "chosen": 34,
+          "oracle": 9,
+          "true_chosen_cost": 7.540482673205139,
+          "true_oracle_cost": 6.94552296888845,
+          "true_penalized_regret": 0.5949597043166888,
+          "true_violation": false
+        },
+        {
+          "index": 31,
+          "forecast_time": 829.0,
+          "query_seed": 2026112432,
+          "chosen": 76,
+          "oracle": 76,
+          "true_chosen_cost": 3.6433100037174375,
+          "true_oracle_cost": 3.6433100037174375,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 32,
+          "forecast_time": 833.0,
+          "query_seed": 2026112433,
+          "chosen": 27,
+          "oracle": 1,
+          "true_chosen_cost": 7.089549434105116,
+          "true_oracle_cost": 6.662721642631542,
+          "true_penalized_regret": 0.4268277914735741,
+          "true_violation": false
+        },
+        {
+          "index": 34,
+          "forecast_time": 841.0,
+          "query_seed": 2026112435,
+          "chosen": 33,
+          "oracle": 0,
+          "true_chosen_cost": 3.7460191735760366,
+          "true_oracle_cost": 2.9166050732863913,
+          "true_penalized_regret": 0.8294141002896454,
+          "true_violation": false
+        },
+        {
+          "index": 36,
+          "forecast_time": 849.0,
+          "query_seed": 2026112437,
+          "chosen": 8,
+          "oracle": 8,
+          "true_chosen_cost": 1.7844168002292715,
+          "true_oracle_cost": 1.7844168002292715,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 38,
+          "forecast_time": 857.0,
+          "query_seed": 2026112439,
+          "chosen": 50,
+          "oracle": 0,
+          "true_chosen_cost": 10.714542438077723,
+          "true_oracle_cost": 9.972405670558897,
+          "true_penalized_regret": 0.7421367675188257,
+          "true_violation": false
+        },
+        {
+          "index": 40,
+          "forecast_time": 865.0,
+          "query_seed": 2026112441,
+          "chosen": 70,
+          "oracle": 0,
+          "true_chosen_cost": 17.010414369096356,
+          "true_oracle_cost": 15.87755734164538,
+          "true_penalized_regret": 1.1328570274509762,
+          "true_violation": false
+        },
+        {
+          "index": 42,
+          "forecast_time": 873.0,
+          "query_seed": 2026112443,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 5.8878270030740625,
+          "true_oracle_cost": 5.8878270030740625,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        }
+      ]
+    },
+    "roi_pod_ridge": {
+      "path": "models/roi_pod_ridge.npz",
+      "checkpoint_sha256": "5667c6b2e8974bfe089b644010e83565612c07551a7aa7a72845756b1cad559a",
+      "oracle_agreement": 7,
+      "violations": 0,
+      "mean_regret": 0.4233453985888486,
+      "cases": [
+        {
+          "index": 0,
+          "forecast_time": 705.0,
+          "query_seed": 2026112401,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.0663450604333535,
+          "true_oracle_cost": 2.0663450604333535,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 1,
+          "forecast_time": 709.0,
+          "query_seed": 2026112402,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 5.217878365779567,
+          "true_oracle_cost": 5.217878365779567,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 3,
+          "forecast_time": 717.0,
+          "query_seed": 2026112404,
+          "chosen": 70,
+          "oracle": 70,
+          "true_chosen_cost": 10.331344566670976,
+          "true_oracle_cost": 10.331344566670976,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 5,
+          "forecast_time": 725.0,
+          "query_seed": 2026112406,
+          "chosen": 60,
+          "oracle": 1,
+          "true_chosen_cost": 8.213536641978594,
+          "true_oracle_cost": 7.375003089846566,
+          "true_penalized_regret": 0.8385335521320281,
+          "true_violation": false
+        },
+        {
+          "index": 7,
+          "forecast_time": 733.0,
+          "query_seed": 2026112408,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 6.5318205135481096,
+          "true_oracle_cost": 6.5318205135481096,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 9,
+          "forecast_time": 741.0,
+          "query_seed": 2026112410,
+          "chosen": 27,
+          "oracle": 0,
+          "true_chosen_cost": 3.52435523378466,
+          "true_oracle_cost": 3.3887075319437696,
+          "true_penalized_regret": 0.13564770184089037,
+          "true_violation": false
+        },
+        {
+          "index": 10,
+          "forecast_time": 745.0,
+          "query_seed": 2026112411,
+          "chosen": 4,
+          "oracle": 0,
+          "true_chosen_cost": 2.8100940799670373,
+          "true_oracle_cost": 2.464965849070337,
+          "true_penalized_regret": 0.3451282308967003,
+          "true_violation": false
+        },
+        {
+          "index": 12,
+          "forecast_time": 753.0,
+          "query_seed": 2026112413,
+          "chosen": 68,
+          "oracle": 1,
+          "true_chosen_cost": 7.4002653354395385,
+          "true_oracle_cost": 5.648426249834124,
+          "true_penalized_regret": 1.7518390856054147,
+          "true_violation": false
+        },
+        {
+          "index": 14,
+          "forecast_time": 761.0,
+          "query_seed": 2026112415,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 3.608542283895545,
+          "true_oracle_cost": 3.608542283895545,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 16,
+          "forecast_time": 769.0,
+          "query_seed": 2026112417,
+          "chosen": 62,
+          "oracle": 0,
+          "true_chosen_cost": 3.15963287618109,
+          "true_oracle_cost": 1.9145234175377772,
+          "true_penalized_regret": 1.245109458643313,
+          "true_violation": false
+        },
+        {
+          "index": 18,
+          "forecast_time": 777.0,
+          "query_seed": 2026112419,
+          "chosen": 27,
+          "oracle": 63,
+          "true_chosen_cost": 2.279651312772808,
+          "true_oracle_cost": 2.25619925927935,
+          "true_penalized_regret": 0.023452053493457914,
+          "true_violation": false
+        },
+        {
+          "index": 20,
+          "forecast_time": 785.0,
+          "query_seed": 2026112421,
+          "chosen": 4,
+          "oracle": 1,
+          "true_chosen_cost": 1.9455299320778272,
+          "true_oracle_cost": 1.8444013349591912,
+          "true_penalized_regret": 0.10112859711863598,
+          "true_violation": false
+        },
+        {
+          "index": 21,
+          "forecast_time": 789.0,
+          "query_seed": 2026112422,
+          "chosen": 44,
+          "oracle": 0,
+          "true_chosen_cost": 2.432858252115722,
+          "true_oracle_cost": 1.7701721224954314,
+          "true_penalized_regret": 0.6626861296202906,
+          "true_violation": false
+        },
+        {
+          "index": 23,
+          "forecast_time": 797.0,
+          "query_seed": 2026112424,
+          "chosen": 8,
+          "oracle": 0,
+          "true_chosen_cost": 3.172620426265136,
+          "true_oracle_cost": 2.488113015360735,
+          "true_penalized_regret": 0.6845074109044007,
+          "true_violation": false
+        },
+        {
+          "index": 25,
+          "forecast_time": 805.0,
+          "query_seed": 2026112426,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.8641326077797506,
+          "true_oracle_cost": 2.8641326077797506,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 27,
+          "forecast_time": 813.0,
+          "query_seed": 2026112428,
+          "chosen": 0,
+          "oracle": 30,
+          "true_chosen_cost": 6.035616279724349,
+          "true_oracle_cost": 5.871377941919436,
+          "true_penalized_regret": 0.16423833780491304,
+          "true_violation": false
+        },
+        {
+          "index": 29,
+          "forecast_time": 821.0,
+          "query_seed": 2026112430,
+          "chosen": 34,
+          "oracle": 9,
+          "true_chosen_cost": 7.540482673205139,
+          "true_oracle_cost": 6.94552296888845,
+          "true_penalized_regret": 0.5949597043166888,
+          "true_violation": false
+        },
+        {
+          "index": 31,
+          "forecast_time": 829.0,
+          "query_seed": 2026112432,
+          "chosen": 76,
+          "oracle": 76,
+          "true_chosen_cost": 3.6433100037174375,
+          "true_oracle_cost": 3.6433100037174375,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 32,
+          "forecast_time": 833.0,
+          "query_seed": 2026112433,
+          "chosen": 27,
+          "oracle": 1,
+          "true_chosen_cost": 7.089549434105116,
+          "true_oracle_cost": 6.662721642631542,
+          "true_penalized_regret": 0.4268277914735741,
+          "true_violation": false
+        },
+        {
+          "index": 34,
+          "forecast_time": 841.0,
+          "query_seed": 2026112435,
+          "chosen": 33,
+          "oracle": 0,
+          "true_chosen_cost": 3.7460191735760366,
+          "true_oracle_cost": 2.9166050732863913,
+          "true_penalized_regret": 0.8294141002896454,
+          "true_violation": false
+        },
+        {
+          "index": 36,
+          "forecast_time": 849.0,
+          "query_seed": 2026112437,
+          "chosen": 4,
+          "oracle": 8,
+          "true_chosen_cost": 1.8860114888240584,
+          "true_oracle_cost": 1.7844168002292715,
+          "true_penalized_regret": 0.10159468859478693,
+          "true_violation": false
+        },
+        {
+          "index": 38,
+          "forecast_time": 857.0,
+          "query_seed": 2026112439,
+          "chosen": 50,
+          "oracle": 0,
+          "true_chosen_cost": 10.714542438077723,
+          "true_oracle_cost": 9.972405670558897,
+          "true_penalized_regret": 0.7421367675188257,
+          "true_violation": false
+        },
+        {
+          "index": 40,
+          "forecast_time": 865.0,
+          "query_seed": 2026112441,
+          "chosen": 70,
+          "oracle": 0,
+          "true_chosen_cost": 17.010414369096356,
+          "true_oracle_cost": 15.87755734164538,
+          "true_penalized_regret": 1.1328570274509762,
+          "true_violation": false
+        },
+        {
+          "index": 42,
+          "forecast_time": 873.0,
+          "query_seed": 2026112443,
+          "chosen": 5,
+          "oracle": 0,
+          "true_chosen_cost": 6.268055931501888,
+          "true_oracle_cost": 5.8878270030740625,
+          "true_penalized_regret": 0.3802289284278251,
+          "true_violation": false
+        }
+      ]
+    },
+    "sparse_advection": {
+      "path": "models/sparse_advection.pt",
+      "checkpoint_sha256": "031a92862adc08b5ef254614edc1e6879c4c731135fadb2bb1b10b3a694531fd",
+      "oracle_agreement": 9,
+      "violations": 0,
+      "mean_regret": 0.22550626902667453,
+      "cases": [
+        {
+          "index": 0,
+          "forecast_time": 705.0,
+          "query_seed": 2026112401,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.0663450604333535,
+          "true_oracle_cost": 2.0663450604333535,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 1,
+          "forecast_time": 709.0,
+          "query_seed": 2026112402,
+          "chosen": 80,
+          "oracle": 0,
+          "true_chosen_cost": 5.782763110829711,
+          "true_oracle_cost": 5.217878365779567,
+          "true_penalized_regret": 0.5648847450501435,
+          "true_violation": false
+        },
+        {
+          "index": 3,
+          "forecast_time": 717.0,
+          "query_seed": 2026112404,
+          "chosen": 70,
+          "oracle": 70,
+          "true_chosen_cost": 10.331344566670976,
+          "true_oracle_cost": 10.331344566670976,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 5,
+          "forecast_time": 725.0,
+          "query_seed": 2026112406,
+          "chosen": 80,
+          "oracle": 1,
+          "true_chosen_cost": 7.631524233405015,
+          "true_oracle_cost": 7.375003089846566,
+          "true_penalized_regret": 0.2565211435584489,
+          "true_violation": false
+        },
+        {
+          "index": 7,
+          "forecast_time": 733.0,
+          "query_seed": 2026112408,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 6.5318205135481096,
+          "true_oracle_cost": 6.5318205135481096,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 9,
+          "forecast_time": 741.0,
+          "query_seed": 2026112410,
+          "chosen": 30,
+          "oracle": 0,
+          "true_chosen_cost": 3.724513471153212,
+          "true_oracle_cost": 3.3887075319437696,
+          "true_penalized_regret": 0.33580593920944235,
+          "true_violation": false
+        },
+        {
+          "index": 10,
+          "forecast_time": 745.0,
+          "query_seed": 2026112411,
+          "chosen": 49,
+          "oracle": 0,
+          "true_chosen_cost": 3.312157120464783,
+          "true_oracle_cost": 2.464965849070337,
+          "true_penalized_regret": 0.847191271394446,
+          "true_violation": false
+        },
+        {
+          "index": 12,
+          "forecast_time": 753.0,
+          "query_seed": 2026112413,
+          "chosen": 1,
+          "oracle": 1,
+          "true_chosen_cost": 5.648426249834124,
+          "true_oracle_cost": 5.648426249834124,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 14,
+          "forecast_time": 761.0,
+          "query_seed": 2026112415,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 3.608542283895545,
+          "true_oracle_cost": 3.608542283895545,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 16,
+          "forecast_time": 769.0,
+          "query_seed": 2026112417,
+          "chosen": 76,
+          "oracle": 0,
+          "true_chosen_cost": 2.318366600909078,
+          "true_oracle_cost": 1.9145234175377772,
+          "true_penalized_regret": 0.403843183371301,
+          "true_violation": false
+        },
+        {
+          "index": 18,
+          "forecast_time": 777.0,
+          "query_seed": 2026112419,
+          "chosen": 27,
+          "oracle": 63,
+          "true_chosen_cost": 2.279651312772808,
+          "true_oracle_cost": 2.25619925927935,
+          "true_penalized_regret": 0.023452053493457914,
+          "true_violation": false
+        },
+        {
+          "index": 20,
+          "forecast_time": 785.0,
+          "query_seed": 2026112421,
+          "chosen": 76,
+          "oracle": 1,
+          "true_chosen_cost": 2.329311286923681,
+          "true_oracle_cost": 1.8444013349591912,
+          "true_penalized_regret": 0.4849099519644897,
+          "true_violation": false
+        },
+        {
+          "index": 21,
+          "forecast_time": 789.0,
+          "query_seed": 2026112422,
+          "chosen": 44,
+          "oracle": 0,
+          "true_chosen_cost": 2.432858252115722,
+          "true_oracle_cost": 1.7701721224954314,
+          "true_penalized_regret": 0.6626861296202906,
+          "true_violation": false
+        },
+        {
+          "index": 23,
+          "forecast_time": 797.0,
+          "query_seed": 2026112424,
+          "chosen": 45,
+          "oracle": 0,
+          "true_chosen_cost": 2.5116090322078923,
+          "true_oracle_cost": 2.488113015360735,
+          "true_penalized_regret": 0.023496016847157186,
+          "true_violation": false
+        },
+        {
+          "index": 25,
+          "forecast_time": 805.0,
+          "query_seed": 2026112426,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.8641326077797506,
+          "true_oracle_cost": 2.8641326077797506,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 27,
+          "forecast_time": 813.0,
+          "query_seed": 2026112428,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 5.871377941919436,
+          "true_oracle_cost": 5.871377941919436,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 29,
+          "forecast_time": 821.0,
+          "query_seed": 2026112430,
+          "chosen": 34,
+          "oracle": 9,
+          "true_chosen_cost": 7.540482673205139,
+          "true_oracle_cost": 6.94552296888845,
+          "true_penalized_regret": 0.5949597043166888,
+          "true_violation": false
+        },
+        {
+          "index": 31,
+          "forecast_time": 829.0,
+          "query_seed": 2026112432,
+          "chosen": 76,
+          "oracle": 76,
+          "true_chosen_cost": 3.6433100037174375,
+          "true_oracle_cost": 3.6433100037174375,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 32,
+          "forecast_time": 833.0,
+          "query_seed": 2026112433,
+          "chosen": 1,
+          "oracle": 1,
+          "true_chosen_cost": 6.662721642631542,
+          "true_oracle_cost": 6.662721642631542,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 34,
+          "forecast_time": 841.0,
+          "query_seed": 2026112435,
+          "chosen": 34,
+          "oracle": 0,
+          "true_chosen_cost": 3.675785864864323,
+          "true_oracle_cost": 2.9166050732863913,
+          "true_penalized_regret": 0.7591807915779318,
+          "true_violation": false
+        },
+        {
+          "index": 36,
+          "forecast_time": 849.0,
+          "query_seed": 2026112437,
+          "chosen": 4,
+          "oracle": 8,
+          "true_chosen_cost": 1.8860114888240584,
+          "true_oracle_cost": 1.7844168002292715,
+          "true_penalized_regret": 0.10159468859478693,
+          "true_violation": false
+        },
+        {
+          "index": 38,
+          "forecast_time": 857.0,
+          "query_seed": 2026112439,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 10.006425444076354,
+          "true_oracle_cost": 9.972405670558897,
+          "true_penalized_regret": 0.034019773517457,
+          "true_violation": false
+        },
+        {
+          "index": 40,
+          "forecast_time": 865.0,
+          "query_seed": 2026112441,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 15.977521197352988,
+          "true_oracle_cost": 15.87755734164538,
+          "true_penalized_regret": 0.09996385570760857,
+          "true_violation": false
+        },
+        {
+          "index": 42,
+          "forecast_time": 873.0,
+          "query_seed": 2026112443,
+          "chosen": 40,
+          "oracle": 0,
+          "true_chosen_cost": 6.107468211490601,
+          "true_oracle_cost": 5.8878270030740625,
+          "true_penalized_regret": 0.21964120841653845,
+          "true_violation": false
+        }
+      ]
+    },
+    "sparse_forecast": {
+      "path": "models/sparse_forecast.pt",
+      "checkpoint_sha256": "44bef75612b4d9105eb53090c08aa27cbdf285f0436e6108ed29c9ce021c32bb",
+      "oracle_agreement": 8,
+      "violations": 0,
+      "mean_regret": 0.18360652558501206,
+      "cases": [
+        {
+          "index": 0,
+          "forecast_time": 705.0,
+          "query_seed": 2026112401,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.0663450604333535,
+          "true_oracle_cost": 2.0663450604333535,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 1,
+          "forecast_time": 709.0,
+          "query_seed": 2026112402,
+          "chosen": 80,
+          "oracle": 0,
+          "true_chosen_cost": 5.782763110829711,
+          "true_oracle_cost": 5.217878365779567,
+          "true_penalized_regret": 0.5648847450501435,
+          "true_violation": false
+        },
+        {
+          "index": 3,
+          "forecast_time": 717.0,
+          "query_seed": 2026112404,
+          "chosen": 70,
+          "oracle": 70,
+          "true_chosen_cost": 10.331344566670976,
+          "true_oracle_cost": 10.331344566670976,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 5,
+          "forecast_time": 725.0,
+          "query_seed": 2026112406,
+          "chosen": 80,
+          "oracle": 1,
+          "true_chosen_cost": 7.631524233405015,
+          "true_oracle_cost": 7.375003089846566,
+          "true_penalized_regret": 0.2565211435584489,
+          "true_violation": false
+        },
+        {
+          "index": 7,
+          "forecast_time": 733.0,
+          "query_seed": 2026112408,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 6.5318205135481096,
+          "true_oracle_cost": 6.5318205135481096,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 9,
+          "forecast_time": 741.0,
+          "query_seed": 2026112410,
+          "chosen": 30,
+          "oracle": 0,
+          "true_chosen_cost": 3.724513471153212,
+          "true_oracle_cost": 3.3887075319437696,
+          "true_penalized_regret": 0.33580593920944235,
+          "true_violation": false
+        },
+        {
+          "index": 10,
+          "forecast_time": 745.0,
+          "query_seed": 2026112411,
+          "chosen": 13,
+          "oracle": 0,
+          "true_chosen_cost": 2.9487389586363877,
+          "true_oracle_cost": 2.464965849070337,
+          "true_penalized_regret": 0.4837731095660507,
+          "true_violation": false
+        },
+        {
+          "index": 12,
+          "forecast_time": 753.0,
+          "query_seed": 2026112413,
+          "chosen": 1,
+          "oracle": 1,
+          "true_chosen_cost": 5.648426249834124,
+          "true_oracle_cost": 5.648426249834124,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 14,
+          "forecast_time": 761.0,
+          "query_seed": 2026112415,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 3.608542283895545,
+          "true_oracle_cost": 3.608542283895545,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 16,
+          "forecast_time": 769.0,
+          "query_seed": 2026112417,
+          "chosen": 76,
+          "oracle": 0,
+          "true_chosen_cost": 2.318366600909078,
+          "true_oracle_cost": 1.9145234175377772,
+          "true_penalized_regret": 0.403843183371301,
+          "true_violation": false
+        },
+        {
+          "index": 18,
+          "forecast_time": 777.0,
+          "query_seed": 2026112419,
+          "chosen": 27,
+          "oracle": 63,
+          "true_chosen_cost": 2.279651312772808,
+          "true_oracle_cost": 2.25619925927935,
+          "true_penalized_regret": 0.023452053493457914,
+          "true_violation": false
+        },
+        {
+          "index": 20,
+          "forecast_time": 785.0,
+          "query_seed": 2026112421,
+          "chosen": 76,
+          "oracle": 1,
+          "true_chosen_cost": 2.329311286923681,
+          "true_oracle_cost": 1.8444013349591912,
+          "true_penalized_regret": 0.4849099519644897,
+          "true_violation": false
+        },
+        {
+          "index": 21,
+          "forecast_time": 789.0,
+          "query_seed": 2026112422,
+          "chosen": 44,
+          "oracle": 0,
+          "true_chosen_cost": 2.432858252115722,
+          "true_oracle_cost": 1.7701721224954314,
+          "true_penalized_regret": 0.6626861296202906,
+          "true_violation": false
+        },
+        {
+          "index": 23,
+          "forecast_time": 797.0,
+          "query_seed": 2026112424,
+          "chosen": 45,
+          "oracle": 0,
+          "true_chosen_cost": 2.5116090322078923,
+          "true_oracle_cost": 2.488113015360735,
+          "true_penalized_regret": 0.023496016847157186,
+          "true_violation": false
+        },
+        {
+          "index": 25,
+          "forecast_time": 805.0,
+          "query_seed": 2026112426,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.8641326077797506,
+          "true_oracle_cost": 2.8641326077797506,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 27,
+          "forecast_time": 813.0,
+          "query_seed": 2026112428,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 5.871377941919436,
+          "true_oracle_cost": 5.871377941919436,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 29,
+          "forecast_time": 821.0,
+          "query_seed": 2026112430,
+          "chosen": 27,
+          "oracle": 9,
+          "true_chosen_cost": 7.063657617560327,
+          "true_oracle_cost": 6.94552296888845,
+          "true_penalized_regret": 0.1181346486718775,
+          "true_violation": false
+        },
+        {
+          "index": 31,
+          "forecast_time": 829.0,
+          "query_seed": 2026112432,
+          "chosen": 80,
+          "oracle": 76,
+          "true_chosen_cost": 3.9921340475066036,
+          "true_oracle_cost": 3.6433100037174375,
+          "true_penalized_regret": 0.3488240437891661,
+          "true_violation": false
+        },
+        {
+          "index": 32,
+          "forecast_time": 833.0,
+          "query_seed": 2026112433,
+          "chosen": 1,
+          "oracle": 1,
+          "true_chosen_cost": 6.662721642631542,
+          "true_oracle_cost": 6.662721642631542,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 34,
+          "forecast_time": 841.0,
+          "query_seed": 2026112435,
+          "chosen": 27,
+          "oracle": 0,
+          "true_chosen_cost": 3.1616111959484643,
+          "true_oracle_cost": 2.9166050732863913,
+          "true_penalized_regret": 0.245006122662073,
+          "true_violation": false
+        },
+        {
+          "index": 36,
+          "forecast_time": 849.0,
+          "query_seed": 2026112437,
+          "chosen": 4,
+          "oracle": 8,
+          "true_chosen_cost": 1.8860114888240584,
+          "true_oracle_cost": 1.7844168002292715,
+          "true_penalized_regret": 0.10159468859478693,
+          "true_violation": false
+        },
+        {
+          "index": 38,
+          "forecast_time": 857.0,
+          "query_seed": 2026112439,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 10.006425444076354,
+          "true_oracle_cost": 9.972405670558897,
+          "true_penalized_regret": 0.034019773517457,
+          "true_violation": false
+        },
+        {
+          "index": 40,
+          "forecast_time": 865.0,
+          "query_seed": 2026112441,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 15.977521197352988,
+          "true_oracle_cost": 15.87755734164538,
+          "true_penalized_regret": 0.09996385570760857,
+          "true_violation": false
+        },
+        {
+          "index": 42,
+          "forecast_time": 873.0,
+          "query_seed": 2026112443,
+          "chosen": 40,
+          "oracle": 0,
+          "true_chosen_cost": 6.107468211490601,
+          "true_oracle_cost": 5.8878270030740625,
+          "true_penalized_regret": 0.21964120841653845,
+          "true_violation": false
+        }
+      ]
+    },
+    "sparse_no_physics": {
+      "path": "study/20261123/model_awesco/model.pt",
+      "checkpoint_sha256": "776c323c5777091bbde43f336ffeae56d5207a242fb9a1bb3ac9a7904d85dd14",
+      "oracle_agreement": 7,
+      "violations": 0,
+      "mean_regret": 0.2351413418790215,
+      "cases": [
+        {
+          "index": 0,
+          "forecast_time": 705.0,
+          "query_seed": 2026112401,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.0663450604333535,
+          "true_oracle_cost": 2.0663450604333535,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 1,
+          "forecast_time": 709.0,
+          "query_seed": 2026112402,
+          "chosen": 80,
+          "oracle": 0,
+          "true_chosen_cost": 5.782763110829711,
+          "true_oracle_cost": 5.217878365779567,
+          "true_penalized_regret": 0.5648847450501435,
+          "true_violation": false
+        },
+        {
+          "index": 3,
+          "forecast_time": 717.0,
+          "query_seed": 2026112404,
+          "chosen": 70,
+          "oracle": 70,
+          "true_chosen_cost": 10.331344566670976,
+          "true_oracle_cost": 10.331344566670976,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 5,
+          "forecast_time": 725.0,
+          "query_seed": 2026112406,
+          "chosen": 80,
+          "oracle": 1,
+          "true_chosen_cost": 7.631524233405015,
+          "true_oracle_cost": 7.375003089846566,
+          "true_penalized_regret": 0.2565211435584489,
+          "true_violation": false
+        },
+        {
+          "index": 7,
+          "forecast_time": 733.0,
+          "query_seed": 2026112408,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 6.5318205135481096,
+          "true_oracle_cost": 6.5318205135481096,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 9,
+          "forecast_time": 741.0,
+          "query_seed": 2026112410,
+          "chosen": 30,
+          "oracle": 0,
+          "true_chosen_cost": 3.724513471153212,
+          "true_oracle_cost": 3.3887075319437696,
+          "true_penalized_regret": 0.33580593920944235,
+          "true_violation": false
+        },
+        {
+          "index": 10,
+          "forecast_time": 745.0,
+          "query_seed": 2026112411,
+          "chosen": 13,
+          "oracle": 0,
+          "true_chosen_cost": 2.9487389586363877,
+          "true_oracle_cost": 2.464965849070337,
+          "true_penalized_regret": 0.4837731095660507,
+          "true_violation": false
+        },
+        {
+          "index": 12,
+          "forecast_time": 753.0,
+          "query_seed": 2026112413,
+          "chosen": 63,
+          "oracle": 1,
+          "true_chosen_cost": 6.371087171974492,
+          "true_oracle_cost": 5.648426249834124,
+          "true_penalized_regret": 0.7226609221403679,
+          "true_violation": false
+        },
+        {
+          "index": 14,
+          "forecast_time": 761.0,
+          "query_seed": 2026112415,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 3.608542283895545,
+          "true_oracle_cost": 3.608542283895545,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 16,
+          "forecast_time": 769.0,
+          "query_seed": 2026112417,
+          "chosen": 76,
+          "oracle": 0,
+          "true_chosen_cost": 2.318366600909078,
+          "true_oracle_cost": 1.9145234175377772,
+          "true_penalized_regret": 0.403843183371301,
+          "true_violation": false
+        },
+        {
+          "index": 18,
+          "forecast_time": 777.0,
+          "query_seed": 2026112419,
+          "chosen": 27,
+          "oracle": 63,
+          "true_chosen_cost": 2.279651312772808,
+          "true_oracle_cost": 2.25619925927935,
+          "true_penalized_regret": 0.023452053493457914,
+          "true_violation": false
+        },
+        {
+          "index": 20,
+          "forecast_time": 785.0,
+          "query_seed": 2026112421,
+          "chosen": 76,
+          "oracle": 1,
+          "true_chosen_cost": 2.329311286923681,
+          "true_oracle_cost": 1.8444013349591912,
+          "true_penalized_regret": 0.4849099519644897,
+          "true_violation": false
+        },
+        {
+          "index": 21,
+          "forecast_time": 789.0,
+          "query_seed": 2026112422,
+          "chosen": 44,
+          "oracle": 0,
+          "true_chosen_cost": 2.432858252115722,
+          "true_oracle_cost": 1.7701721224954314,
+          "true_penalized_regret": 0.6626861296202906,
+          "true_violation": false
+        },
+        {
+          "index": 23,
+          "forecast_time": 797.0,
+          "query_seed": 2026112424,
+          "chosen": 45,
+          "oracle": 0,
+          "true_chosen_cost": 2.5116090322078923,
+          "true_oracle_cost": 2.488113015360735,
+          "true_penalized_regret": 0.023496016847157186,
+          "true_violation": false
+        },
+        {
+          "index": 25,
+          "forecast_time": 805.0,
+          "query_seed": 2026112426,
+          "chosen": 0,
+          "oracle": 0,
+          "true_chosen_cost": 2.8641326077797506,
+          "true_oracle_cost": 2.8641326077797506,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 27,
+          "forecast_time": 813.0,
+          "query_seed": 2026112428,
+          "chosen": 30,
+          "oracle": 30,
+          "true_chosen_cost": 5.871377941919436,
+          "true_oracle_cost": 5.871377941919436,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 29,
+          "forecast_time": 821.0,
+          "query_seed": 2026112430,
+          "chosen": 27,
+          "oracle": 9,
+          "true_chosen_cost": 7.063657617560327,
+          "true_oracle_cost": 6.94552296888845,
+          "true_penalized_regret": 0.1181346486718775,
+          "true_violation": false
+        },
+        {
+          "index": 31,
+          "forecast_time": 829.0,
+          "query_seed": 2026112432,
+          "chosen": 80,
+          "oracle": 76,
+          "true_chosen_cost": 3.9921340475066036,
+          "true_oracle_cost": 3.6433100037174375,
+          "true_penalized_regret": 0.3488240437891661,
+          "true_violation": false
+        },
+        {
+          "index": 32,
+          "forecast_time": 833.0,
+          "query_seed": 2026112433,
+          "chosen": 1,
+          "oracle": 1,
+          "true_chosen_cost": 6.662721642631542,
+          "true_oracle_cost": 6.662721642631542,
+          "true_penalized_regret": 0.0,
+          "true_violation": false
+        },
+        {
+          "index": 34,
+          "forecast_time": 841.0,
+          "query_seed": 2026112435,
+          "chosen": 34,
+          "oracle": 0,
+          "true_chosen_cost": 3.675785864864323,
+          "true_oracle_cost": 2.9166050732863913,
+          "true_penalized_regret": 0.7591807915779318,
+          "true_violation": false
+        },
+        {
+          "index": 36,
+          "forecast_time": 849.0,
+          "query_seed": 2026112437,
+          "chosen": 4,
+          "oracle": 8,
+          "true_chosen_cost": 1.8860114888240584,
+          "true_oracle_cost": 1.7844168002292715,
+          "true_penalized_regret": 0.10159468859478693,
+          "true_violation": false
+        },
+        {
+          "index": 38,
+          "forecast_time": 857.0,
+          "query_seed": 2026112439,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 10.006425444076354,
+          "true_oracle_cost": 9.972405670558897,
+          "true_penalized_regret": 0.034019773517457,
+          "true_violation": false
+        },
+        {
+          "index": 40,
+          "forecast_time": 865.0,
+          "query_seed": 2026112441,
+          "chosen": 9,
+          "oracle": 0,
+          "true_chosen_cost": 15.977521197352988,
+          "true_oracle_cost": 15.87755734164538,
+          "true_penalized_regret": 0.09996385570760857,
+          "true_violation": false
+        },
+        {
+          "index": 42,
+          "forecast_time": 873.0,
+          "query_seed": 2026112443,
+          "chosen": 40,
+          "oracle": 0,
+          "true_chosen_cost": 6.107468211490601,
+          "true_oracle_cost": 5.8878270030740625,
+          "true_penalized_regret": 0.21964120841653845,
+          "true_violation": false
+        }
+      ]
+    }
+  }
+}

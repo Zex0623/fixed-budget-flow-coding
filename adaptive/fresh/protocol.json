@@ -1,0 +1,70 @@
+{
+  "title": "Frozen transfer to two Poseidon incompressible flow families",
+  "source": [
+    {
+      "repo": "camlab-ethz/NS-BB",
+      "revision": "1f6d97a34418955c5cbd70df1022323fda984d7e",
+      "file": {
+        "type": "file",
+        "oid": "4fee29d7b1fb85de8875bc8496b7666eff9def7d",
+        "size": 4861417419,
+        "lfs": {
+          "oid": "231c37c2b969e50c1bb70d00f7daebe3207a66f8aa4931c9a78e129f4c719eea",
+          "size": 4861417419,
+          "pointerSize": 135
+        },
+        "xetHash": "4936ee844375e53985250dec66afdc85f97b8065a55d426eb8e2213d92bc1f4e",
+        "path": "velocity_9.nc"
+      },
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "repo": "camlab-ethz/NS-SVS",
+      "revision": "ac9ffc209b65283307bea5c4675d405710c43454",
+      "file": {
+        "type": "file",
+        "oid": "14e15b1b3953552010d2e26491c362059fc556f1",
+        "size": 4861417419,
+        "lfs": {
+          "oid": "9c3b920ff56fb6e98d6fdf150bb51f3b98159dbc2f70e3594642fac8f6469e98",
+          "size": 4861417419,
+          "pointerSize": 135
+        },
+        "xetHash": "465f03cf406f1603c0b00a89f75988b1f2e45648f83b40e6cc2c84f5e9c3e4f6",
+        "path": "velocity_9.nc"
+      },
+      "license": "CC-BY-NC-4.0"
+    }
+  ],
+  "dataset": "https://arxiv.org/abs/2405.19101",
+  "selection": "Last 32 records of velocity_9.nc in each family. Last shard under distributor assemble_data.py lexicographic file order. Do not subset on velocity, class, motion or outcomes. Retain all even if one class absent.",
+  "trajectories_per_family": 32,
+  "shape": "sample x 21 x 3 x 128 x 128, first two channels (u,v), stored x then y in distributor dimensions, transpose to y,x for array calculus. Ignore tracer.",
+  "frames": {
+    "history": 6,
+    "future": 4,
+    "issue_index": 10,
+    "temporal_stride": [
+      1,
+      2
+    ],
+    "native_dt": 0.05
+  },
+  "crops": "Centred 24x32 crops on 128x128 native grid, spatial strides 1,2,4, no averaging. For either axis, first sample index = 64 - (crop length/2)*spatial stride. All six crop x time combinations for each trajectory.",
+  "output_count": 384,
+  "reference_dx": 0.0078125,
+  "scale": "Use same convention as Well shear. Velocity map 0.05 m/s per native unit. For each spatial stride s, L = mean of training spacings / (s/128), time scaling L/0.05. Report velocity RMSE in thousandths of native velocity and centroid metrics in thousandths of native length.",
+  "forecast": "Frozen seed-11 original PIV model including normalization and weights. Secondary baselines persistence, transported last frame, same checkpoint with neural correction switched off.",
+  "codec_protocol_sha256": "fb9d877e4ab21365ff7bd4c49cb67214a34e6358302b24f27c5dc940e917bf10",
+  "budgets": [
+    160,
+    288,
+    544
+  ],
+  "primary": "Full predictor, 288 bytes, adaptive prefix minus compact m4, weighted coding MSE and RMSE on fixed normalized forecasts with common spatial weights. Stratify by family. Report both families including all trajectories. Also report all budgets.",
+  "secondary": "Unweighted domain coding error, end-to-end velocity, first-to-fourth squared-vorticity ROI centroid displacement, absolute four-lead centroid position. The centroid is omitted for all paired methods when undefined. Include all velocity observations. The original uniform-16-bit mean vs joint and all compact prefix controls are held fixed.",
+  "diagnostic": "Lock cutoff 0.515 for weighted temporal MSE / weighted temporal-mean packet MSE. Declare coding benefit when mean coding RMSE is at least 1.05 times joint coding RMSE at the same budget. Report counts by family including any absent class. No tuning.",
+  "uncertainty": "10000 paired bootstrap resamples of whole trajectories within each family, keeping all crops, strides, methods and budgets together. Report descriptive pointwise 95% percentile intervals.",
+  "bootstrap_seed": 20261213,
+  "disclosure": "Frozen locally before reading any velocity fields. Metadata and HDF5 header only seen. Not a public preregistration."
+}
