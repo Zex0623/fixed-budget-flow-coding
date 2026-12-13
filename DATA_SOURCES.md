@@ -4,7 +4,7 @@ These notices cover the flow cases used for the fixed-budget coding experiments.
 
 For attribution when sharing these data or adaptations, retain the creator credits, dataset links, applicable license links, any supplied copyright and disclaimer notices, and the descriptions of changes. Identify any further modifications. The Creative Commons licenses include disclaimers of warranties and limitations of liability. No endorsement by the data providers is implied.
 
-## Original flow cases in the inner archive
+## Original flow cases in the v1.0.2 archive within v1.1.0
 
 The included arrays are derived crops under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -44,3 +44,9 @@ The study takes four trajectories per Reynolds number (10,000 and 500,000) at Sc
 Maximilian Herde, Bogdan Raonić, Tobias Rohner, Roger Käppeli, Roberto Molinaro, Emmanuel de Bézenac and Siddhartha Mishra (2024). [Poseidon: Efficient Foundation Models for PDEs](https://doi.org/10.52202/079017-2311). *Advances in Neural Information Processing Systems* 37.
 
 The study uses the last 32 trajectories of `velocity_9.nc` in each family. Pinned revisions are [NS-BB 1f6d97a](https://huggingface.co/datasets/camlab-ethz/NS-BB/tree/1f6d97a34418955c5cbd70df1022323fda984d7e) and [NS-SVS ac9ffc2](https://huggingface.co/datasets/camlab-ethz/NS-SVS/tree/ac9ffc209b65283307bea5c4675d405710c43454). Processing retains both velocity components, omits the passive tracer, transposes spatial axes, and extracts centered 24 × 32 windows at spatial strides 1, 2 and 4 and temporal strides 1 and 2. Conversion to predictor units and normalization are documented in the sampling protocol. Forecasts and coding statistics are computed for this study.
+
+## Fixed-sampling study in v1.2.0
+
+The cropped Poseidon records and the example are supplied for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Credit the Computational and Applied Mathematics Laboratory, ETH Zurich, the [NS-BB](https://huggingface.co/datasets/camlab-ethz/NS-BB) and [NS-SVS](https://huggingface.co/datasets/camlab-ethz/NS-SVS) contributors and Herde, Raonić, Rohner, Käppeli, Molinaro, de Bézenac and Mishra, [Poseidon: Efficient Foundation Models for PDEs](https://doi.org/10.52202/079017-2311), NeurIPS 2024. Processing selected the two velocity components of 96 trajectories, changed the spatial axis order and subsampled central crops at fixed stride. The example also includes derived forecasts and normalization. Sampling, file revisions and transformations are documented in supplement/multi/. The original archives and their creators retain their respective rights. For all other data see DATA_SOURCES.md in v1.1.0.
+
+Each family contributes 32 original and 16 additional trajectories from the pinned sources above. The additional trajectories are distinct from the 32 calibration trajectories within that family. See supplement/multi/plan.json and the four source records for the exact sample identifiers. The older archive is retained without changes in prior/v1.1.0/.

@@ -1,0 +1,7 @@
+{
+ "status":"Exploratory follow-up to v1.1.0. The published comparisons remain intact. The new multi-issue control results for the original codec informed this question.",
+ "question":"Does reallocating amplitude bits as well as index bits improve reconstruction under the same total bytes?",
+ "model":"Fixed predictor seed 11. Search over m=1..4 and signed logarithmic amplitudes p=6,8,10,12 with 14 octaves, or binary16. One binary16 peak per active mode in the existing reserved header. Enumerative ranks. No use of future fields in selection.",
+ "design":"All 2154 original test windows plus 1152 multi-issue windows. Keep the original and additional trajectories separate. Primary descriptive comparison is against adaptive enumerative binary16 at 288 bytes. Include direct and fixed precision controls, weaker and stronger budgets. Compare a fixed (m,p) learned on original trajectories on 16 additional trajectories per family. No tuning on additional trajectories.",
+ "outcomes":"weighted coding, domain coding and total velocity, displacement and position. For multi-issue tests, resample complete target trajectories in each family with the trained table fixed, 10000 draws, percentile 95%, pointwise. Runtime records for identical planar forecasts in a separate run."
+}

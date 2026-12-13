@@ -1,0 +1,101 @@
+{
+  "codec_sha256": {
+    "adaptive_codec.py": "50644bb1a9f46e491c169e66f2aa9827331b1240a4d1f371ba32f3386dff6040",
+    "enum_codec.py": "bac752f59fbc8a82c4ea6aab4660ade7d815bb40c5289defadbbe6fc8adf19fb",
+    "precision.py": "629fc7c433f1c15c4310a8cf233fd06ed51e354e7bc19069d2136496eb1fd801"
+  },
+  "issue": 10,
+  "space_stride": 2,
+  "time_stride": 1,
+  "target_ids": [
+    1129,
+    1144
+  ],
+  "table_ids": [
+    1145,
+    1176
+  ],
+  "fields": 32,
+  "shape": [
+    4,
+    2,
+    24,
+    32
+  ],
+  "budgets_bytes": [
+    160,
+    288,
+    544
+  ],
+  "table_issues": [
+    5,
+    16
+  ],
+  "joint_table": {
+    "NS-BB": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "NS-SVS": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        10
+      ]
+    ]
+  },
+  "direct_table": {
+    "NS-BB": [
+      1,
+      2,
+      2
+    ],
+    "NS-SVS": [
+      1,
+      1,
+      2
+    ]
+  },
+  "forecast_sha256_sorted_by_family_and_id": "d1117ab352209e8da01bccb78e67ba4d99796bfdfdef0a9c24d05f53162169a7",
+  "root_weight_sha256": "6c40b9ba85bb6d426d25f07c5362a438f8281f7838255dc350878a5b387ecf25",
+  "python": "3.12.16",
+  "numpy": "2.5.3",
+  "os": "Windows",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "pinned_logical_cpu": 6,
+  "pools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "version": "0.3.34.106.0",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "seed": 20261213,
+  "warmup_passes": 2,
+  "measured_passes": 7,
+  "timer": "perf_counter_ns",
+  "timer_resolution_s": 1e-07,
+  "jobs_per_pass": 576,
+  "measured_roundtrips": 4032,
+  "timing_units": "nanoseconds in raw data, milliseconds in summary",
+  "timing_scope": "One forecast to bytes and bytes to an array, excluding data loading, forecast generation, object construction and verification."
+}

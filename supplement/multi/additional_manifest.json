@@ -1,0 +1,168 @@
+{
+  "cohort": "additional",
+  "plan": "77db1ddcdbe2375ea1ea9d92aa6a5e1c2bbb7cb8044c09e8de6c348a0fc24589",
+  "windows": 384,
+  "model_sha256": "44bde9db32adb2bb4c97744bad925494f28ff5959216cc6cac0e569937fbc184",
+  "numpy": "2.5.3",
+  "torch": "2.14.1+cpu",
+  "arrays": {
+    "forecast": {
+      "shape": [
+        384,
+        4,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "25b5dd7b9ccb0c4e99a17be50c28b5b8f9c54b6493900c7101ba876f06a30562"
+    },
+    "adv": {
+      "shape": [
+        384,
+        4,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "2286ff3d97a235c51afb10a3f1a9f943ad18757efe809f4a1131d8c074c2da5d"
+    },
+    "static": {
+      "shape": [
+        384,
+        4,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "41842129b55e1321da47bf2e9d37cfa910e1995964ebb7ffc331ecea680a048b"
+    },
+    "persist": {
+      "shape": [
+        384,
+        4,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "6adfefe699bcf89b5cf7437149d3d46f3fc2e9c7348c2ba992df8af820175077"
+    },
+    "history": {
+      "shape": [
+        384,
+        6,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float64",
+      "sha256": "94f6b29b32a7a160245fe9d80e37a278aad397b4cb5c44608e827541f836e496"
+    },
+    "truth": {
+      "shape": [
+        384,
+        4,
+        2,
+        24,
+        32
+      ],
+      "dtype": "float64",
+      "sha256": "db3f6b6c509773e82deabdab96cbb521841a0d234af4858cc0ff61da0e24b1fe"
+    },
+    "family": {
+      "shape": [
+        384
+      ],
+      "dtype": "<U6",
+      "sha256": "5876125fbc9bcef282772a3353865893a8a6b079421ca18aaf86cf897ce0b29a"
+    },
+    "issue": {
+      "shape": [
+        384
+      ],
+      "dtype": "int64",
+      "sha256": "2448db4dc4325c8b580ff879deb7f5f1b87683202381a3087c4523465a3673ae"
+    },
+    "trajectory": {
+      "shape": [
+        384
+      ],
+      "dtype": "int64",
+      "sha256": "e29adcc143ca988d6b8f9b58de1b6b4b06a84953b83093ad93dcba52f8e93f69"
+    },
+    "stride": {
+      "shape": [
+        384
+      ],
+      "dtype": "int64",
+      "sha256": "bd3dc3d9421978e6a3a451cb7ac296084dbe5f7c85152fbbd6c9b69155f581c6"
+    },
+    "spatial_stride": {
+      "shape": [
+        384
+      ],
+      "dtype": "int64",
+      "sha256": "e2ec4935f456fd9b056db9807d65a89b37a0bcb8504e7118d980dc9e77c015bf"
+    },
+    "speed": {
+      "shape": [
+        384
+      ],
+      "dtype": "float64",
+      "sha256": "12dead8a3f73b5d363b91025f3ec13f6635c4901f34dc4fd1b2db1f645b27aa2"
+    },
+    "length": {
+      "shape": [
+        384
+      ],
+      "dtype": "float64",
+      "sha256": "6e0618772365204d332501b004e2fdf4daeb2eb2af0b599fbcd74fab2de43d37"
+    },
+    "dt": {
+      "shape": [
+        384
+      ],
+      "dtype": "float64",
+      "sha256": "6e0618772365204d332501b004e2fdf4daeb2eb2af0b599fbcd74fab2de43d37"
+    },
+    "spacing": {
+      "shape": [
+        384,
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "4dedfdf4d1594f118b5c4926ea3cc706ac7b2c95f5994c6cff94202f0960a6f5"
+    },
+    "mu": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "sha256": "580281457ff51acd3be6cfb7326581e16b1b057c0da0c353d9e543c74d23c457"
+    },
+    "scale": {
+      "shape": [],
+      "dtype": "float64",
+      "sha256": "7c0df2fe544baacbaa68cce15e2d1ec234d79fe7e5c8479e785a34348a156fd8"
+    },
+    "weight": {
+      "shape": [
+        24,
+        32
+      ],
+      "dtype": "float32",
+      "sha256": "6c40b9ba85bb6d426d25f07c5362a438f8281f7838255dc350878a5b387ecf25"
+    },
+    "roi": {
+      "shape": [
+        24,
+        32
+      ],
+      "dtype": "bool",
+      "sha256": "591a5f973dd55f51910e129a7905636af79cfcb291fdb9529cacac9487d19f45"
+    }
+  }
+}

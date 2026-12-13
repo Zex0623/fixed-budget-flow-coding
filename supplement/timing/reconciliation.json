@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "timing_packet_hash_matches": 4032,
+  "cases_checked_against_loss_files": 576,
+  "max_relative_mse_difference": {
+    "direct4": 8.881784197001252e-16,
+    "direct_table": 6.661338147750939e-16,
+    "direct_adaptive": 6.661338147750939e-16,
+    "enum16": 5.551115123125783e-16,
+    "joint_table": 4.440892098500626e-16,
+    "joint": 4.440892098500626e-16
+  },
+  "identical_source_hashes": true
+}

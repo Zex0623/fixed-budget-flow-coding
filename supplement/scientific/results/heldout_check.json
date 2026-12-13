@@ -1,0 +1,11 @@
+{
+  "matched_joint_rows": 1152,
+  "max_abs_mse_difference": 3.637978807091713e-12,
+  "holdout_trajectories": 32,
+  "forecasts": 384,
+  "external_fits": 3456,
+  "external_attempts": 3456,
+  "sha256_protocol": "817645bdb2decfa284191b97b4416b87032349b4708f5639a6eefdcedb473b0d",
+  "sha256_input_arrays": "fd61828658bf1ec1a8f0961774fbf3831a08e0b3bc1a0befab3d2a2e44afeade",
+  "sha256_joint_reference": "2857c61eedc33dd24dc198139c344dd721ba7df1e8f7ec2c27d4dc930995321e"
+}

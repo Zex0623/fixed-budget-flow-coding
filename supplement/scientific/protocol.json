@@ -1,0 +1,37 @@
+{
+  "stage": "Post hoc controls for the adaptive-packet experiment. The choices were fixed after checking library interfaces on synthetic noise and before inspecting scientific-codec results on the Poseidon inputs.",
+  "source": "v1.1.0; identical normalized float32 forecasts in adaptive/fresh/poseidon.npz. All 384 windows; no future labels enter the coding routines.",
+  "archive_sha256": "e2645cccceaf1864c9df5e88f4b83c44aec2ffe9f6b26a7e4292598cc1c4839a",
+  "schemes": [
+    "m4",
+    "adaptive",
+    "enum",
+    "zfp",
+    "sz3",
+    "sperr"
+  ],
+  "budgets": [
+    160,
+    288,
+    544
+  ],
+  "primary": "288 B, sqrt(W) spatial weighting, component-major layout, weighted coding RMSE. Report all rates, all cohorts, all full-budget fit counts and paired pointwise differences. Secondary outcomes: global unweighted coding RMSE, end-to-end velocity RMSE, displacement and four-lead position of the squared-vorticity centroid.",
+  "layouts": [
+    "component-major",
+    "lead-major"
+  ],
+  "weights": [
+    "weighted",
+    "unweighted"
+  ],
+  "shape": [
+    8,
+    24,
+    32
+  ],
+  "controls": "Direct DCT four-mode, adaptive direct prefix and adaptive enumerative prefix, as archived, all with 32-byte header. External codecs receive the entire B-byte budget without application framing; assume known array shape, data type, mode, configured weight, layout, rate budget and end of stream. Count actual stream bytes including native metadata. Never crop payloads.",
+  "zfp": "Fixed rate headerless float32, 96 blocks. Integer bits per block = floor(B*8/96).",
+  "sz3": "pysz INTERP_LORENZO single thread ABS, choose the first complete stream with length <= B in ascending grid of 2^(j/4), j = -24,...,40; reuse the same stream at larger ceilings if needed. Declared failed if none fits.",
+  "sperr": "H5Z-SPERR fixed-rate, one chunk, no axis swap. Full raw filtered-chunk bytes, no HDF file header. Rate = (B - 45.25)*8/6144, based on separate noise-only framing calibration. If an oversize stream occurs, decrement the target by one byte until it fits or 64 target bytes have been attempted. Independent reconstruction by writing the filtered bytes to a fresh decoder dataset with fixed rate metadata 0.5.",
+  "bootstrap": "Per family, use the intersection of valid observations in each contrast. Resample 32 entire trajectories with replacement 10000 times using NumPy generator seed 20261213, preserving all strides and methods. Pool squared errors before square roots. No multiple-testing adjustment; descriptive intervals only."
+}

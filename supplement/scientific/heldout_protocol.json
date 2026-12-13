@@ -1,0 +1,134 @@
+{
+  "source": "Fixed on original 32 trajectories in each Poseidon family. Retain the lowest pooled weighted coding RMSE configuration with 192/192 complete streams per compressor and budget. No additional trajectory or outcome used in selection.",
+  "selection_table_sha256": "1cc14cfffe25ac743c39b9c20fda055653b7e072ddb07efa40fb23e37900f054",
+  "options": [
+    {
+      "flow": "NS-BB",
+      "budget": 160,
+      "method": "sperr",
+      "layout": "center_mean2d_swap",
+      "weight": "weighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 160,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 160,
+      "method": "zfp",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 288,
+      "method": "sperr",
+      "layout": "center_mean2d_swap",
+      "weight": "weighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 288,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "weighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 288,
+      "method": "zfp",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 544,
+      "method": "sperr",
+      "layout": "center3d_swap",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 544,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "weighted"
+    },
+    {
+      "flow": "NS-BB",
+      "budget": 544,
+      "method": "zfp",
+      "layout": "center3d",
+      "weight": "weighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 160,
+      "method": "sperr",
+      "layout": "center_mean2d_hswap",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 160,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 160,
+      "method": "zfp",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 288,
+      "method": "sperr",
+      "layout": "center_mean2d_hswap",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 288,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 288,
+      "method": "zfp",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 544,
+      "method": "sperr",
+      "layout": "center_mean2d_hswap",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 544,
+      "method": "sz3",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    },
+    {
+      "flow": "NS-SVS",
+      "budget": 544,
+      "method": "zfp",
+      "layout": "center_mean2d",
+      "weight": "unweighted"
+    }
+  ],
+  "new": "Separate 16 trajectories per family, 12 issues, spatial stride 2 and temporal stride 1 as given by the additional inputs. Original layout, rates, weights, offsets and payload rules. No reselection.",
+  "paired": "Joint minus compressor on valid pairs for each endpoint. Pool MSE over all remaining observations before taking square root. A trajectory is the independent resampling unit with all issues retained. Use 10,000 draws and seed 20261213 separately within each family. Pointwise 95% percentiles."
+}

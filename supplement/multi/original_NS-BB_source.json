@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "77db1ddcdbe2375ea1ea9d92aa6a5e1c2bbb7cb8044c09e8de6c348a0fc24589",
+  "source_url": "https://huggingface.co/datasets/camlab-ethz/NS-BB/resolve/1f6d97a34418955c5cbd70df1022323fda984d7e/velocity_9.nc",
+  "family": "NS-BB",
+  "rows": [
+    1145,
+    1177
+  ],
+  "raw_sha256": "bbfb64b4ee3b4c8abfaea064538620b4e1308a277aec49912c8e36c19a7f60b3",
+  "crop_sha256": "9dff830530acc5be0cd844a2729ff37e8630bddacc1c649309948cd6e7121e9d"
+}

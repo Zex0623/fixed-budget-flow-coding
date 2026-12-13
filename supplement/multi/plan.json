@@ -1,0 +1,66 @@
+{
+  "task": "Fixed-sampling repeated-origin coding sensitivity, supplement to v1.1.0",
+  "sources": [
+    "NS-BB",
+    "NS-SVS"
+  ],
+  "pins": [
+    {
+      "repo": "camlab-ethz/NS-BB",
+      "revision": "1f6d97a34418955c5cbd70df1022323fda984d7e",
+      "file": {
+        "type": "file",
+        "oid": "4fee29d7b1fb85de8875bc8496b7666eff9def7d",
+        "size": 4861417419,
+        "lfs": {
+          "oid": "231c37c2b969e50c1bb70d00f7daebe3207a66f8aa4931c9a78e129f4c719eea",
+          "size": 4861417419,
+          "pointerSize": 135
+        },
+        "xetHash": "4936ee844375e53985250dec66afdc85f97b8065a55d426eb8e2213d92bc1f4e",
+        "path": "velocity_9.nc"
+      },
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "repo": "camlab-ethz/NS-SVS",
+      "revision": "ac9ffc209b65283307bea5c4675d405710c43454",
+      "file": {
+        "type": "file",
+        "oid": "14e15b1b3953552010d2e26491c362059fc556f1",
+        "size": 4861417419,
+        "lfs": {
+          "oid": "9c3b920ff56fb6e98d6fdf150bb51f3b98159dbc2f70e3594642fac8f6469e98",
+          "size": 4861417419,
+          "pointerSize": 135
+        },
+        "xetHash": "465f03cf406f1603c0b00a89f75988b1f2e45648f83b40e6cc2c84f5e9c3e4f6",
+        "path": "velocity_9.nc"
+      },
+      "license": "CC-BY-NC-4.0"
+    }
+  ],
+  "cohorts": {
+    "original": [
+      1145,
+      1177
+    ],
+    "additional": [
+      1129,
+      1145
+    ]
+  },
+  "flow": "Indices half-open in velocity_9.nc. Original 32 trajectories per source. An additional disjoint set of 16 trajectories per source will be attempted regardless of outcomes and described separately. Report if network access unavailable. No velocity-dependent exclusions.",
+  "setting": "Use spatial stride 2 in centered 24x32 crops, native y=40:88:2 and x=32:96:2. Six observations followed by four future frames at temporal stride 1. Every admissible zero-based issue index 5 through 16 inclusive. Native dt=0.05 and grid step after sampling 2/128. Same PIV units and normalization as v1.1.0.",
+  "predictor": "v1.1.0 frozen original PIV model including neural correction, seed 11",
+  "budgets": [
+    160,
+    288,
+    544
+  ],
+  "primary": "Explore whether allowing the temporal prefix to change at the fixed sampling geometry improves weighted coding RMSE at 288 bytes relative to a single retrospective optimum m in each family. No retraining or selection on future fields.",
+  "controls": "All four direct and all four enumerative prefixes at each length, adaptive direct and enumerative packets. Fixed policy from other family, leave-one-trajectory-out fixed policy, within-trajectory retrospective best fixed upper benchmark on a constant choice, previous selected m and a causal running-best m from strictly earlier issue times on the same trajectory (initialize both at m=4). Also report these two causal comparisons after omitting the first issue time. Comparisons use the same index type and packet budget. Ties on aggregate loss favor larger m. Additional set uses cross-family choice learned on original group of the opposite family.",
+  "outcomes": "Weighted coding MSE normalized by mean weight, unweighted coding, end-to-end velocity, squared-vorticity centroid displacement and position. Report RMSE in thousandths of native units. Report mode changes between consecutive issue times, trajectories with changes, and same-selection rates versus fixed and causal comparators. Retain all observations. Centroid errors omitted in paired analyses if undefined.",
+  "uncertainty": "10000 paired whole-trajectory resamples, NumPy multinomial, seed 20261213 separately by family and cohort. Percentile intervals conditional on computed assignments. Also report sampling intervals reoptimizing the retrospective family-wide fixed m on each draw. No independent-window inference.",
+  "note": "Exploratory local analysis. Original 32 trajectories and their single-origin results were seen during the preceding study. Additional IDs fixed before extraction."
+}

@@ -1,0 +1,12 @@
+{
+  "trajectories": 96,
+  "packets": 34560,
+  "issue10_matched_packets": 1920,
+  "max_absolute_MSE_difference": {
+    "weighted": 1.7053025658242404e-13,
+    "coding": 1.7053025658242404e-13,
+    "total": 3.637978807091713e-12,
+    "disp": 0.0,
+    "position": 0.0
+  }
+}

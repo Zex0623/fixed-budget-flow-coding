@@ -1,0 +1,7 @@
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.6
+h5py==3.16.0
+hdf5plugin==7.1.0
+pysz==1.1.0
+zfpy==1.0.1.post0

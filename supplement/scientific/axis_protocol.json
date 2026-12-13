@@ -1,0 +1,42 @@
+{
+  "stage": "Additional SPERR-only sensitivity to axis order and orientation after observing the initial layouts. Include all 384 windows and all three budgets.",
+  "source": "v1.1.0; identical normalized float32 forecasts in adaptive/fresh/poseidon.npz. All 384 windows; no future labels enter the coding routines.",
+  "archive_sha256": "e2645cccceaf1864c9df5e88f4b83c44aec2ffe9f6b26a7e4292598cc1c4839a",
+  "schemes": [
+    "m4",
+    "adaptive",
+    "enum",
+    "zfp",
+    "sz3",
+    "sperr"
+  ],
+  "budgets": [
+    160,
+    288,
+    544
+  ],
+  "primary": "288 B, sqrt(W) spatial weighting, component-major layout, weighted coding RMSE. Report all rates, all cohorts, all full-budget fit counts and paired pointwise differences. Secondary outcomes: global unweighted coding RMSE, end-to-end velocity RMSE, displacement and four-lead position of the squared-vorticity centroid.",
+  "layouts": [
+    "center3d_swap",
+    "center3d_major_swap",
+    "center_mean2d_swap",
+    "center_mean2d_h",
+    "center_mean2d_hswap",
+    "splitmean_swap"
+  ],
+  "weights": [
+    "weighted",
+    "unweighted"
+  ],
+  "shape": [
+    8,
+    24,
+    32
+  ],
+  "controls": "External controls in the exploratory layouts reuse all 384 forecast windows, three budgets, weighted and unweighted. Offsets are computed on the prepared fields and sent inside each budget. For split streams each component receives half the rate ceiling. Boundaries pre-shared when fixed rate. The outer HDF5 file is excluded, all SPERR filtered bytes are counted.",
+  "zfp": "Per layout, maximum integer bits per 4^d block including final alignment to 64 bits. A fixed-rate block under 9 bits is infeasible for float32.",
+  "sz3": "pysz INTERP_LORENZO single thread ABS, choose the first complete stream with length <= B in ascending grid of 2^(j/4), j = -24,...,40; reuse the same stream at larger ceilings if needed. Declared failed if none fits.",
+  "sperr": "Set r=(B−45.25)×8/V for 3-D or r=(B−27.25)×8/V for 2-D, where V is the volume size and B the remaining allowance for the current component or concatenated block. Fallback decrement one target byte for at most 64 attempts. No truncation.",
+  "bootstrap": "Per family, use the intersection of valid observations in each contrast. Resample 32 entire trajectories with replacement 10000 times using NumPy generator seed 20261213, preserving all strides and methods. Pool squared errors before square roots. No multiple-testing adjustment; descriptive intervals only.",
+  "methods": "Use original components with or without sqrt(W) weighting, transmit 2 float32 global offsets when centered. For _major_swap use lead-major 8x24x32 instead of component-major. Horizontal panels concatenate temporal means side by side, 24x64. Vertical panels stack them, 48x32. The suffix swap applies H5Z-SPERR rank order swap; splitmean_swap uses two temporal mean fields each with half the allowance."
+}

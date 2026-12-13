@@ -1,0 +1,11 @@
+{
+  "protocol_sha256": "77db1ddcdbe2375ea1ea9d92aa6a5e1c2bbb7cb8044c09e8de6c348a0fc24589",
+  "source_url": "https://huggingface.co/datasets/camlab-ethz/NS-SVS/resolve/ac9ffc209b65283307bea5c4675d405710c43454/velocity_9.nc",
+  "family": "NS-SVS",
+  "rows": [
+    1145,
+    1177
+  ],
+  "raw_sha256": "bd924d8f91ed3a8625eafdaecd83f83f289a94ec11565aafbc7219224080b3f4",
+  "crop_sha256": "aa2776d0d2608548545f1f16b4950a9c502c84c7642b46fce0a078993aed4b37"
+}
