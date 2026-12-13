@@ -60,3 +60,5 @@ Pointwise 95% intervals use the 2.5th and 97.5th percentiles of 10,000 paired bo
 | AWESCO, PALM, original cylinder wake | Blocks of 30 seconds, 20 minutes and 5 seconds, respectively, within their source cases |
 
 Calibration, additional and mixed-stride windows share the identifiers and overlaps described in supplement/README.md. No bootstrap treats different configurations of the same window as additional independent observations.
+
+See [the additional controls](controls.md) for the eight-bit comparison in Table F.6 and the atmospheric, trajectory and predictor-seed results.

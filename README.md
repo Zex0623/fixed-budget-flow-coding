@@ -1,12 +1,16 @@
 # Joint allocation of temporal modes and coefficient precision for fixed-length coding of short-horizon flow forecasts
 
-[Release v1.3.0](https://github.com/Zex0623/fixed-budget-flow-coding/releases/tag/v1.3.0) · [Download the complete study archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.3.0/WindField_Code_Data_Results.zip)
+[Release v1.4.0](https://github.com/Zex0623/fixed-budget-flow-coding/releases/tag/v1.4.0) · [Download the complete study archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.4.0/WindField_Code_Data_Results.zip)
 
 Download **WindField_Code_Data_Results.zip** from Assets. Extract it once into an empty directory. The named attachment includes the processed inputs used in the experiments, the fitted predictors, numerical results and code. GitHub's automatically generated source downloads omit the large inputs and fitted weights.
 
-## What changed in v1.3.0
+## What changed in v1.4.0
 
-The added [analysis directory](analysis/README.md) provides post hoc checks for Table 7 and Tables F.4 and F.5. These use the original frozen forecasts. The v1.2.0 coding results, fitted predictors and prior archive are unchanged. The new files include a matched-sampling calibration of 36 SPERR configurations at 288 bytes, paired displacement errors in measured wakes and simulated shear flow, and controls that adapt only one parameter per packet.
+At 288 bytes we compared joint selection with a control that fixes amplitudes at eight bits and still adapts the temporal mode count. The [control analysis](analysis/controls.md) reports paired displacement errors for Table F.6, coding errors in the atmospheric cases, the distribution of gains by trajectory and velocity errors for three predictor seeds. These comparisons use the same forecasts and packet records as v1.3.0. The fitted models and encoder are unchanged.
+
+    python -B analysis/allocation_checks.py --work ../audit-controls
+
+The [other analyses](analysis/README.md) include the paired comparisons for Table 7, single-parameter controls and the matched-sampling SPERR check for Tables F.4 and F.5.
 
 ## Quick checks
 
@@ -32,7 +36,7 @@ To include ZFP, SZ3 and SPERR, use this variant of the full run in a compatible 
     python -m pip install -r supplement/scientific/requirements.txt
     python -B reproduce.py full --scientific --work ../windfield-scientific
 
-The tables and full commands also recompute the additional comparisons from archived packet measurements. The full command with --scientific regenerates the matched-sampling SPERR streams before checking their aggregated errors. To run just the new checks using previously generated forecasts, use the two standalone commands in [analysis/README.md](analysis/README.md).
+The tables and full commands also recompute the additional comparisons from archived packet measurements. The full command with --scientific regenerates the matched-sampling SPERR streams before checking their aggregated errors. Both table and full runs check the four new CSV files. To run just the SPERR and conditional checks, see [analysis/README.md](analysis/README.md).
 
 The full run generates forecasts from the archived models, compares coding choices, checks sampling controls and seed sensitivity, regenerates Figure 1 and checks numerical results. Elapsed timings are hardware dependent. To measure them separately, follow [the timing protocol](supplement/timing/README.md) with the generated raw/ directory as --multi, multi/original_packets.csv.gz as --packets and followup/results/original.csv.gz as --joint-packets, all relative to the chosen work directory. Select an available logical CPU.
 
@@ -46,6 +50,9 @@ The full run generates forecasts from the archived models, compares coding choic
 | Measured wakes and shear flow, Table 7 | analysis/results/posthoc.csv |
 | Conditional parameter comparisons, Table F.4 | analysis/results/conditional_comparisons.csv |
 | Matched SPERR calibration, Table F.5 | analysis/results/sperr_choices.csv, sperr_audit_cal.csv.gz and sperr_audit_test.csv in the same directory |
+| Eight-bit control, Table F.6 | analysis/results/wake_controls.csv |
+| Trajectory gains and original flow cases, Section 4.4 | analysis/results/per_trajectory.csv and source_comparison.csv |
+| Joint allocation by predictor seed, Section 5.3 | analysis/results/predictor_seeds.csv |
 | External compressors and timings, Tables E.8 and E.9 | supplement/scientific/results/ and supplement/timing/ |
 | Fitted weights, original flow cases, adaptive controls, Table E.7 and Appendix B | prior/v1.1.0/WindField_Code_Data_Results.zip |
 

@@ -16,7 +16,7 @@ The example is NS-SVS record 1129, issue 10. It reproduces the highlighted case 
 
 ## Full replay
 
-Use the v1.1.0 ZIP included in the [v1.3.0 release attachment](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.3.0/WindField_Code_Data_Results.zip) at prior/v1.1.0/WindField_Code_Data_Results.zip. Pass that inner file to --release. When working from the Overleaf supplement alone, use the identical [v1.1.0 archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.1.0/WindField_Code_Data_Results.zip). Its SHA-256 is e2645cccceaf1864c9df5e88f4b83c44aec2ffe9f6b26a7e4292598cc1c4839a. No additional input downloads are needed. Use a separate writable directory with sufficient space for extracted arrays, working files and plots. The script keeps the packaged measurements intact.
+Use the v1.1.0 ZIP included in the [v1.4.0 release attachment](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.4.0/WindField_Code_Data_Results.zip) at prior/v1.1.0/WindField_Code_Data_Results.zip. Pass that inner file to --release. When working from the Overleaf supplement alone, use the identical [v1.1.0 archive](https://github.com/Zex0623/fixed-budget-flow-coding/releases/download/v1.1.0/WindField_Code_Data_Results.zip). Its SHA-256 is e2645cccceaf1864c9df5e88f4b83c44aec2ffe9f6b26a7e4292598cc1c4839a. No additional input downloads are needed. Use a separate writable directory with sufficient space for extracted arrays, working files and plots. The script keeps the packaged measurements intact.
 
     python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
     python -m pip install numpy==2.5.3 scipy==1.18.1 pandas==3.0.6 h5py==3.16.0 matplotlib==3.11.2 threadpoolctl psutil

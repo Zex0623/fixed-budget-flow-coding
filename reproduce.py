@@ -1,4 +1,4 @@
-"""Run from the extracted v1.3.0 release attachment with 64-bit Python 3.12."""
+"""Run from the extracted v1.4.0 release attachment with 64-bit Python 3.12."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -65,6 +65,8 @@ def main():
         if args.scientific:
             command.extend(['--raw', str(output / 'raw')])
         subprocess.run(command, cwd=ROOT, check=True)
+        subprocess.run([sys.executable, '-B', str(ROOT / 'analysis' / 'allocation_checks.py'),
+                        '--work', str(output / 'controls')], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':
