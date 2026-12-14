@@ -1,4 +1,4 @@
-"""Run from the extracted v1.4.0 release attachment with 64-bit Python 3.12."""
+"""Run from the extracted v1.5.0 release attachment with 64-bit Python 3.12."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -32,7 +32,7 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices=['verify', 'example', 'tables', 'full'])
+    ap.add_argument('action', choices=['verify', 'example', 'tables', 'full', 'fidelity'])
     ap.add_argument('--work', type=Path, default=ROOT.parent / 'windfield-rerun')
     ap.add_argument('--scientific', action='store_true',
                     help='run ZFP, SZ3 and SPERR comparisons in full mode')
@@ -42,6 +42,25 @@ def main():
     if args.scientific and args.action != 'full':
         ap.error('--scientific requires full')
     check()
+    if args.action == 'fidelity':
+        output = args.work.resolve()
+        if output.is_relative_to(ROOT) or ROOT.is_relative_to(output) or (output.exists() and any(output.iterdir())):
+            ap.error('Use a new directory outside the extracted package.')
+        data = ROOT / 'physical_fidelity'
+        def run(script, *argv):
+            print('Running', script, flush=True)
+            subprocess.run([sys.executable, '-B', str(data / script), *map(str, argv)], cwd=ROOT, check=True)
+        run('verify.py')
+        run('calibration/calibrate.py', ROOT, '--scratch', output/'validation', '--output', output/'calibration')
+        run('prepare.py', ROOT, output/'replay')
+        run('evaluate.py', output/'replay', output/'results', '--validation', output/'calibration/calibrated_pairs.csv')
+        run('analyze.py', output/'results')
+        run('verify.py', '--compare', output/'results')
+        run('figure12.py', output/'plots', '--results', output/'results')
+        print('Physical fidelity replay complete.', output, flush=True)
+        return
+    if args.action == 'verify':
+        subprocess.run([sys.executable, '-B', str(ROOT/'physical_fidelity/verify.py')], check=True)
     study = ROOT / 'supplement'
     if args.action == 'example':
         call = ['followup/model.py', 'example.npz']

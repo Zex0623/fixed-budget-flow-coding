@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "297633d403371c96d36e4d86f50e2a4d3b30248af26a9635dca64bf766ccc28a",
+  "predictor_seed": 11,
+  "numpy": "2.5.3",
+  "torch": "2.14.1+cpu",
+  "fit_metric": "mean weighted coding MSE against each uncompressed forecast",
+  "tie_break": "larger mode count, then larger amplitude precision",
+  "inputs": [
+    {
+      "flow": "awesco_c0",
+      "model_sha256": "776c323c5777091bbde43f336ffeae56d5207a242fb9a1bb3ac9a7904d85dd14",
+      "path": "data/awesco/val_a.npy",
+      "sha256": "5f13893f04f3dfce892088ba50744c41129954ab7a875b591f49ffb89d17309e",
+      "start": 420,
+      "stop": 484,
+      "stride": 4
+    },
+    {
+      "flow": "awesco_c0",
+      "model_sha256": "776c323c5777091bbde43f336ffeae56d5207a242fb9a1bb3ac9a7904d85dd14",
+      "path": "data/awesco/dev_check.npy",
+      "sha256": "69b58b07d1039926cd82e9362c8edf263940ce9cb40b42ba66fc6ba8eca6a972",
+      "start": 516,
+      "stop": 548,
+      "stride": 4
+    },
+    {
+      "flow": "awesco_c0",
+      "model_sha256": "776c323c5777091bbde43f336ffeae56d5207a242fb9a1bb3ac9a7904d85dd14",
+      "path": "data/awesco/val_b.npy",
+      "sha256": "102d4191f5ea482c2e155cde41b1e3de54ca1e7176b3208e15a37d0f6b696d25",
+      "start": 548,
+      "stop": 596,
+      "stride": 4
+    },
+    {
+      "flow": "palm_1d_lsm",
+      "model_sha256": "b9e4376cf7affc0f5de3af93bb00a0814711c926dc065c6cfb14e7fd9e5da64d",
+      "path": "data/palm_les/val.npy",
+      "sha256": "1b038c40234de2d0371b72faf8bc80916af4a2fff7dd1c457f3349fc01bf1ccc",
+      "start": 320,
+      "stop": 404,
+      "stride": 4
+    },
+    {
+      "flow": "piv_cylinder_same_acquisition",
+      "model_sha256": "44bde9db32adb2bb4c97744bad925494f28ff5959216cc6cac0e569937fbc184",
+      "path": "data/piv_cylinder/grid/validation.npy",
+      "sha256": "f5a278dd142bb1f29c3a69b71c3521d3e3156da95389cd447fe0df64b72406cf",
+      "start": 3400,
+      "stop": 4400,
+      "stride": 8
+    }
+  ]
+}
